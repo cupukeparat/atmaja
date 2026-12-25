@@ -20,7 +20,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => fn () => $user ? [
                 'id' => $user->id, 'name' => $user->name, 'role' => $user->role, 'roleLabel' => $user->roleLabel(),
             ] : null,
-            'flash' => fn () => ['success' => $request->session()->get('success'), 'error' => $request->session()->get('error')],
+            'flash' => fn () => ['success' => $request->session()->get('success'), 'error' => $request->session()->get('error'), 'waDevice' => $request->session()->get('waDevice')],
             'badges' => fn () => $user ? [
                 'approvals' => Approval::query()->where('status', 'pending')->count(),
                 'overdue' => Invoice::query()->open()->where('due_date', '<', today())->count(),

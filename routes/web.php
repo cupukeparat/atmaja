@@ -9,6 +9,7 @@ use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\WhatsAppWebhookController;
 use Illuminate\Support\Facades\Route;
 
 // ---------- Publik ----------
@@ -22,6 +23,7 @@ Route::get('/rujukan/{code}', [LeadController::class, 'referralForm'])->name('ru
 Route::post('/rujukan/{code}', [LeadController::class, 'referralStore'])->middleware('throttle:5,1');
 Route::get('/bayar/{token}', [Finance\PaymentLinkController::class, 'public'])->name('bayar.show');
 Route::post('/webhooks/xendit', Finance\XenditWebhookController::class)->name('webhooks.xendit');
+Route::post('/webhooks/fonnte/{secret}', WhatsAppWebhookController::class)->name('webhooks.fonnte');
 
 // ---------- Aplikasi (login) ----------
 Route::middleware('auth')->group(function () {
@@ -111,5 +113,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/pengaturan/pengguna', [SettingController::class, 'storeUser'])->name('pengaturan.user');
         Route::put('/pengaturan/pengguna/{user}', [SettingController::class, 'updateUser'])->name('pengaturan.user.update');
         Route::post('/pengaturan/akun', [SettingController::class, 'storeAccount'])->name('pengaturan.akun');
+        Route::post('/pengaturan/whatsapp', [SettingController::class, 'saveWhatsApp'])->name('pengaturan.wa');
+        Route::post('/pengaturan/whatsapp/cek', [SettingController::class, 'checkWhatsApp'])->name('pengaturan.wa.cek');
+        Route::post('/pengaturan/whatsapp/tes', [SettingController::class, 'testWhatsApp'])->middleware('throttle:10,1')->name('pengaturan.wa.tes');
     });
 });

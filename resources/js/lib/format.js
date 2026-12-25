@@ -40,7 +40,7 @@ export const STATUS = {
     // komisi kampus
     recognized: ['Diakui', 'var(--info-soft)', 'var(--info)'], received: ['Diterima', 'var(--success-soft)', 'var(--success)'],
     // WA
-    sent: ['Terkirim', 'var(--success-soft)', 'var(--success)'], logged: ['Dicatat (uji)', 'var(--info-soft)', 'var(--info)'], queued: ['Antre', 'var(--warning-soft)', 'var(--warning)'],
+    sent: ['Terkirim', 'var(--info-soft)', 'var(--info)'], delivered: ['Diterima', 'var(--success-soft)', 'var(--success)'], read: ['Dibaca', 'var(--success-soft)', 'var(--success)'], logged: ['Dicatat (uji)', 'var(--info-soft)', 'var(--info)'], queued: ['Antre', 'var(--warning-soft)', 'var(--warning)'],
     // lead
     new: ['Baru', 'var(--info-soft)', 'var(--info)'], contacted: ['Dihubungi', 'var(--warning-soft)', 'var(--warning)'], consult: ['Konsultasi', 'var(--brand-soft)', 'var(--brand)'], converted: ['Jadi siswa', 'var(--success-soft)', 'var(--success)'], lost: ['Batal', 'var(--surface-200)', 'var(--ink-muted)'],
     // program/mitra

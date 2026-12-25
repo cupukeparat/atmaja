@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Account;
+use App\Models\Setting;
 use App\Models\User;
+use App\Services\WhatsAppService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -22,8 +24,15 @@ class SettingController extends Controller
                 'xendit' => filled(config('services.xendit.secret_key')),
                 'xenditCallback' => filled(config('services.xendit.callback_token')),
                 'webhookUrl' => url('/webhooks/xendit'),
-                'waDriver' => config('services.whatsapp.driver'),
             ],
+            'wa' => [
+                'driver' => app(WhatsAppService::class)->driver(),
+                'hasToken' => filled(app(WhatsAppService::class)->token()),
+                'tokenHint' => ($t = app(WhatsAppService::class)->token()) ? '••••'.substr($t, -4) : null,
+                'deviceStatus' => Setting::get('wa.device_status'),
+                'webhookUrl' => url('/webhooks/fonnte/'.WhatsAppService::webhookSecret()),
+            ],
+            'tab' => request('tab', 'users'),
         ]);
     }
 
@@ -53,5 +62,39 @@ class SettingController extends Controller
         Account::create($d);
 
         return back()->with('success', 'Akun ditambahkan.');
+    }
+
+    // ---------- WhatsApp (Fonnte) ----------
+
+    public function saveWhatsApp(Request $request, WhatsAppService $wa)
+    {
+        $d = $request->validate(['driver' => 'required|in:log,fonnte', 'token' => 'nullable|string|max:200']);
+        if ($d['driver'] === 'fonnte' && ! filled($d['token']) && ! filled($wa->token())) {
+            return redirect()->route('pengaturan', ['tab' => 'wa'])->withErrors(['token' => 'Isi token perangkat dari dashboard Fonnte.']);
+        }
+        $wa->saveSettings($d['driver'], $d['token'] ?? null);
+
+        return redirect()->route('pengaturan', ['tab' => 'wa'])->with('success', $d['driver'] === 'fonnte' ? 'Pengaturan Fonnte disimpan. Klik "Cek koneksi" untuk memastikan perangkat terhubung.' : 'WhatsApp diatur ke mode uji (pesan hanya dicatat).');
+    }
+
+    public function checkWhatsApp(WhatsAppService $wa)
+    {
+        $info = $wa->deviceInfo();
+
+        return redirect()->route('pengaturan', ['tab' => 'wa'])->with('waDevice', $info)->with($info['status'] ? 'success' : 'error', $info['status']
+            ? 'Terhubung ke Fonnte · perangkat '.($info['device'] ?? '-').' ('.($info['device_status'] ?? '-').')'
+            : 'Gagal: '.($info['reason'] ?? 'tidak diketahui'));
+    }
+
+    public function testWhatsApp(Request $request, WhatsAppService $wa)
+    {
+        $d = $request->validate(['phone' => 'required|string|max:30']);
+        $msg = $wa->send($d['phone'], 'Tes koneksi WhatsApp dari Sistem Atmaja Global Edu ('.now()->format('d/m/Y H:i').'). Jika pesan ini masuk, WA gateway sudah aktif.', null, 'staf', 'tes');
+
+        return redirect()->route('pengaturan', ['tab' => 'wa'])->with($msg->status === 'failed' ? 'error' : 'success', match ($msg->status) {
+            'failed' => 'Pesan uji gagal: '.$msg->error,
+            'logged' => 'Mode uji aktif: pesan hanya dicatat, tidak dikirim. Pilih Fonnte untuk mengirim sungguhan.',
+            default => 'Pesan uji dikirim ke '.$msg->to_phone.' (ID Fonnte '.($msg->provider_ref ?? '-').').',
+        });
     }
 }

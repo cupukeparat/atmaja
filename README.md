@@ -90,11 +90,17 @@ Data transaksi contoh hanya diisi bila `APP_ENV` bukan `production`. Untuk mulai
 Kunci rahasia **hanya** di `.env` server — tidak pernah dikirim ke browser. Perkiraan biaya (VA Rp 4.000 + PPN,
 QRIS 0,7%) dan batas QRIS Rp 10 juta/transaksi ada di `app/Services/XenditService.php`; cek tarif terbaru di dashboard Xendit.
 
-## 5. WhatsApp
+## 5. WhatsApp (WA gateway Fonnte)
 
-`WA_DRIVER=log` (bawaan) hanya mencatat pesan ke `storage/logs` dan riwayat — aman untuk uji coba.
-Untuk mengirim sungguhan lewat Fonnte: `WA_DRIVER=fonnte` dan `FONNTE_TOKEN=...`.
-Penyedia lain (WhatsApp Cloud API resmi, Wablas, dll.) bisa ditambahkan di `app/Services/WhatsAppService.php`.
+Atur dari aplikasi: **Pengaturan → WhatsApp (Fonnte)**.
+1. Di md.fonnte.com, hubungkan nomor WhatsApp kantor (scan QR) dan salin **token perangkat**.
+2. Pilih *Kirim lewat Fonnte*, tempel token, **Simpan** (token disimpan terenkripsi), lalu **Cek koneksi**
+   untuk melihat nomor, status, kuota, dan masa aktif. Coba **Kirim uji** ke nomor Anda.
+3. Salin **URL webhook** di halaman itu ke kolom *Webhook Update Status* (dan *Webhook Connect*) perangkat di Fonnte,
+   supaya status terkirim → diterima → dibaca tampil di riwayat WhatsApp siswa.
+
+Tanpa token, sistem memakai mode uji (pesan hanya dicatat). Alternatif lewat `.env`: `WA_DRIVER=fonnte`, `FONNTE_TOKEN=...`
+(pengaturan dari aplikasi lebih diutamakan). Catatan: token terenkripsi memakai `APP_KEY`; bila `APP_KEY` diganti, isi ulang token.
 
 ## 6. Tes otomatis
 
