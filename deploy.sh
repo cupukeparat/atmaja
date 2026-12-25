@@ -2,7 +2,7 @@
 # =============================================================================
 #  Pemasangan / pembaruan Sistem Manajemen Atmaja Global Edu di VPS Ubuntu
 #
-#  Pemakaian (sebagai root, dari folder hasil ekstrak zip):
+#  Pemakaian (sebagai root, dari folder hasil git clone / ekstrak zip):
 #     bash atmaja/deploy.sh app.atmajaku.my.id email@anda.com
 #     bash atmaja/deploy.sh app.atmajaku.my.id email@anda.com --demo   # + data contoh
 #
@@ -61,7 +61,7 @@ fi
 say "2/9 Salin kode ke $APP_DIR"
 mkdir -p "$APP_DIR"
 rsync -a --delete \
-  --exclude '.env' --exclude 'storage/app/' --exclude 'storage/logs/' --exclude 'vendor/' --exclude 'node_modules/' \
+  --exclude '.git/' --exclude '.env' --exclude 'storage/app/' --exclude 'storage/logs/' --exclude 'vendor/' --exclude 'node_modules/' \
   --exclude 'public/storage' --exclude 'public/build/' \
   "$SRC_DIR/" "$APP_DIR/"
 mkdir -p "$APP_DIR/storage/app/public" "$APP_DIR/storage/logs" "$APP_DIR"/storage/framework/{cache,sessions,views} "$APP_DIR/bootstrap/cache"

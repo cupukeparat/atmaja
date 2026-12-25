@@ -120,20 +120,16 @@ resources/js/Layouts/  AppLayout (sidebar)
 ## 8. Pasang di VPS (Ubuntu 22.04/24.04)
 
 1. Arahkan domain: buat **A record** `app.atmajaku.my.id → IP VPS`.
-2. Dari PowerShell di laptop, kirim paket ke VPS:
-   ```powershell
-   scp C:\Users\ACER\Projects\atmaja-deploy.zip root@IP-VPS:/root/
-   ```
-3. Login SSH ke VPS, lalu:
+2. Login SSH ke VPS, lalu:
    ```bash
-   apt-get update && apt-get install -y unzip
-   cd /root && unzip -o atmaja-deploy.zip
+   apt-get update && apt-get install -y git
+   cd /root && git clone https://github.com/cupukeparat/atmaja.git
    bash atmaja/deploy.sh app.atmajaku.my.id email@anda.com
    cd /var/www/atmaja && php artisan atmaja:direktur email@anda.com "Nama Anda"
    ```
+   Pembaruan berikutnya: `cd /root/atmaja && git pull && bash deploy.sh app.atmajaku.my.id email@anda.com`
 Skrip memasang PHP 8.3, PostgreSQL, Node, Nginx, HTTPS Let's Encrypt, firewall, dan backup harian.
 Di produksi tidak ada data contoh; tambahkan `--demo` di akhir perintah deploy bila ingin mencoba dengan data contoh.
-Untuk memperbarui kode nanti: kirim zip baru, ekstrak, jalankan `deploy.sh` yang sama lagi.
 
 ## 9. Sebelum dipakai sungguhan
 
