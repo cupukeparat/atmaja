@@ -24,7 +24,7 @@ const terbilang = (n) => {
     <Head :title="`Kwitansi ${p.number}`" />
     <div style="background:var(--surface-0);min-height:100vh;padding:24px;box-sizing:border-box">
         <div class="no-print" style="max-width:760px;margin:0 auto 12px;display:flex;justify-content:space-between"><Link href="/keuangan/tagihan" class="btns">← Kembali</Link><button class="btnp" onclick="window.print()">Cetak / simpan PDF</button></div>
-        <article data-theme="light" class="card" style="max-width:760px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:18px">
+        <article data-theme="sage" data-mode="light" class="card" style="max-width:760px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:18px">
             <header style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--brand);padding-bottom:14px">
                 <div><div style="font-size:20px;font-weight:800;color:var(--brand)">{{ company.name }}</div><div style="font-size:13px;color:var(--ink-muted)">{{ company.legal }} · {{ company.city }}</div></div>
                 <div style="text-align:right"><div style="font-size:22px;font-weight:800;letter-spacing:.04em">KWITANSI</div><div style="font-size:13px">{{ p.number }}</div></div>

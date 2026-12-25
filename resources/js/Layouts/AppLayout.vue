@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import {
     LayoutDashboard, ClipboardCheck, Users, UserPlus, FileText, GraduationCap, Receipt, CreditCard, Send, House,
-    TrendingUp, TrendingDown, Percent, Landmark, BookOpen, ChartColumn, PiggyBank, Settings, LogOut, Menu, Search, Plus,
+    TrendingUp, TrendingDown, Percent, Landmark, BookOpen, ChartColumn, PiggyBank, Settings, LogOut, Menu, Search, Plus, Moon, Sun,
 } from '@lucide/vue';
 
 const page = usePage();
@@ -51,18 +51,18 @@ const isActive = (it) => {
 };
 const initials = (n) => (n || '?').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-// tema: sage (bawaan), navy, dark — disimpan per browser
+// tema = palet (sage/navy) × mode (terang/gelap), disimpan per browser
 const THEMES = [
     { key: 'sage', label: 'Hijau & emas', color: 'linear-gradient(135deg,#405b57 50%,#b07d12 50%)' },
     { key: 'navy', label: 'Navy & oranye', color: 'linear-gradient(135deg,#12355b 50%,#c2410c 50%)' },
-    { key: 'dark', label: 'Gelap', color: 'linear-gradient(135deg,#0f1514 50%,#d9a63a 50%)' },
 ];
-const theme = ref(document.documentElement.dataset.theme || 'sage');
-const setTheme = (t) => {
-    theme.value = t;
-    document.documentElement.dataset.theme = t;
-    try { localStorage.setItem('atmaja.theme', t); } catch {}
-};
+const root = document.documentElement;
+const theme = ref(root.dataset.theme || 'sage');
+const mode = ref(root.dataset.mode || 'light');
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const setTheme = (t) => { theme.value = t; root.dataset.theme = t; save('atmaja.theme', t); };
+const setMode = (m) => { mode.value = m; root.dataset.mode = m; save('atmaja.mode', m); };
+const toggleMode = () => setMode(mode.value === 'dark' ? 'light' : 'dark');
 
 // pencarian cepat siswa
 const q = ref('');
@@ -103,9 +103,13 @@ const logout = () => router.post('/logout');
                 </template>
             </nav>
             <div class="sidebar-foot">
-                <div class="themes" role="group" aria-label="Pilih tema">
-                    <span style="margin-right:auto">Tema</span>
-                    <button v-for="t in THEMES" :key="t.key" class="swatch" :style="{ background: t.color }" :aria-pressed="theme === t.key" :title="t.label" :aria-label="`Tema ${t.label}`" @click="setTheme(t.key)" />
+                <div class="themes" role="group" aria-label="Pilih warna tema">
+                    <span style="margin-right:auto">Warna</span>
+                    <button v-for="t in THEMES" :key="t.key" class="swatch" :style="{ background: t.color }" :aria-pressed="theme === t.key" :title="t.label" :aria-label="`Warna ${t.label}`" @click="setTheme(t.key)" />
+                </div>
+                <div class="mode-switch" role="group" aria-label="Mode tampilan">
+                    <button :aria-pressed="mode === 'light'" @click="setMode('light')"><Sun :size="15" />Terang</button>
+                    <button :aria-pressed="mode === 'dark'" @click="setMode('dark')"><Moon :size="15" />Gelap</button>
                 </div>
                 <button class="logout" @click="logout"><LogOut :size="18" />Keluar</button>
             </div>
@@ -121,6 +125,9 @@ const logout = () => router.post('/logout');
                 </form>
                 <div class="spacer" />
                 <span class="date hide-md">{{ today }}</span>
+                <button class="icon-btn" style="width:44px;height:44px" :aria-label="mode === 'dark' ? 'Mode terang' : 'Mode gelap'" :title="mode === 'dark' ? 'Mode terang' : 'Mode gelap'" @click="toggleMode">
+                    <Sun v-if="mode === 'dark'" :size="19" /><Moon v-else :size="19" />
+                </button>
                 <Link href="/siswa/baru" class="btnp hide-sm" style="height:44px"><Plus :size="16" />Pendaftaran</Link>
             </header>
             <main class="content page">
