@@ -33,7 +33,7 @@ const convert = (l) => router.post(`/leads/${l.id}/konversi`);
     <section v-if="tab === 'program'" class="card" style="padding:18px 20px;min-width:0"><div style="overflow-x:auto"><table class="tbl">
         <thead><tr><th class="th">Program</th><th class="th">Arah</th><th class="th">Negara</th><th class="th">Mitra</th><th class="th num">Harga</th><th class="th">Intake</th><th class="th num">Siswa</th><th class="th">Status</th></tr></thead>
         <tbody><tr v-for="p in programs" :key="p.id">
-            <td class="td"><Link :href="`/program/${p.id}`" style="font-weight:700;text-decoration:none">{{ p.name }}</Link><div style="font-size:12px;color:#5B6678">{{ p.code }}</div></td>
+            <td class="td"><Link :href="`/program/${p.id}`" style="font-weight:700;text-decoration:none">{{ p.name }}</Link><div style="font-size:12px;color:var(--ink-muted)">{{ p.code }}</div></td>
             <td class="td"><DirBadge :dir="p.direction" /></td><td class="td">{{ p.country || '—' }}</td><td class="td">{{ p.partner?.name || '—' }}</td>
             <td class="td num">{{ rp(p.price) }}</td><td class="td">{{ p.intake || '—' }}</td><td class="td num">{{ p.students_count }}</td><td class="td"><Badge :status="p.status" /></td>
         </tr></tbody></table></div></section>
@@ -54,12 +54,12 @@ const convert = (l) => router.post(`/leads/${l.id}/konversi`);
         <div style="overflow-x:auto"><table class="tbl">
             <thead><tr><th class="th">Nama</th><th class="th">Kontak</th><th class="th">Minat</th><th class="th">Mitra / sumber</th><th class="th">Masuk</th><th class="th">Status</th><th class="th"><span class="sr">Aksi</span></th></tr></thead>
             <tbody><tr v-for="l in leads" :key="l.id">
-                <td class="td" style="font-weight:700">{{ l.name }}<div style="font-size:12px;color:#5B6678;font-weight:400">{{ l.city }}</div></td>
+                <td class="td" style="font-weight:700">{{ l.name }}<div style="font-size:12px;color:var(--ink-muted);font-weight:400">{{ l.city }}</div></td>
                 <td class="td"><a :href="`https://wa.me/${l.phone.replace(/\D/g, '').replace(/^0/, '62')}`" target="_blank" rel="noopener">{{ l.phone }}</a></td>
                 <td class="td">{{ l.program?.name || l.interest || '—' }}</td><td class="td">{{ l.partner?.name || l.source }}</td><td class="td" style="white-space:nowrap">{{ date(l.created_at) }}</td>
                 <td class="td"><select v-if="!['converted'].includes(l.status)" :value="l.status" class="in" style="height:34px;width:140px" @change="setStatus(l, $event.target.value)" aria-label="Status lead">
                     <option v-for="(lab, k) in leadStatuses" :key="k" :value="k" :disabled="k === 'converted'">{{ lab }}</option></select><Badge v-else status="converted" /></td>
                 <td class="td" style="text-align:right"><Link v-if="l.student" :href="`/siswa/${l.student.id}`" class="btnx">Lihat siswa</Link><button v-else-if="l.status !== 'lost'" class="btnx" @click="convert(l)">Jadikan siswa</button></td>
-            </tr><tr v-if="!leads.length"><td class="td" colspan="7" style="color:#5B6678">Tidak ada lead.</td></tr></tbody></table></div>
+            </tr><tr v-if="!leads.length"><td class="td" colspan="7" style="color:var(--ink-muted)">Tidak ada lead.</td></tr></tbody></table></div>
     </section>
 </template>

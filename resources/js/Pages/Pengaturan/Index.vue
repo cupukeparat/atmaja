@@ -40,7 +40,7 @@ const saveA = () => af.post('/pengaturan/akun', { preserveScroll: true, onSucces
                 <td class="td"><Badge :status="u.active ? 'active' : 'inactive'" /></td>
                 <td class="td" style="text-align:right"><button class="btnx" @click="updateU(u, { active: !u.active })">{{ u.active ? 'Nonaktifkan' : 'Aktifkan' }}</button></td></tr></tbody>
         </table></div>
-        <p style="margin:12px 0 0;font-size:13px;color:#5B6678">Direktur: semua menu + memutuskan persetujuan. Keuangan: menu keuangan. Admin: siswa, dokumen, program & mitra. Konselor: siswa, dokumen, leads.</p></section>
+        <p style="margin:12px 0 0;font-size:13px;color:var(--ink-muted)">Direktur: semua menu + memutuskan persetujuan. Keuangan: menu keuangan. Admin: siswa, dokumen, program & mitra. Konselor: siswa, dokumen, leads.</p></section>
     </template>
     <template v-if="tab === 'coa'">
         <div><button class="btnp" @click="showA = !showA">+ Akun</button></div>
@@ -68,6 +68,6 @@ const saveA = () => af.post('/pengaturan/akun', { preserveScroll: true, onSucces
         <div style="display:flex;justify-content:space-between;gap:10px"><span>Xendit callback token</span><Badge :status="config.xenditCallback ? 'active' : 'inactive'" :label="config.xenditCallback ? 'Terisi' : 'Belum diisi'" /></div>
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>URL webhook untuk dashboard Xendit</span><code>{{ config.webhookUrl }}</code></div>
         <div style="display:flex;justify-content:space-between;gap:10px"><span>Pengiriman WhatsApp</span><b>{{ config.waDriver === 'log' ? 'Mode uji (hanya dicatat)' : config.waDriver }}</b></div>
-        <p style="margin:0;color:#5B6678;font-size:13px">Nilai di atas diatur lewat file <code>.env</code> di server agar kunci rahasia tidak tersimpan di database atau terlihat di browser.</p>
+        <p style="margin:0;color:var(--ink-muted);font-size:13px">Nilai di atas diatur lewat file <code>.env</code> di server agar kunci rahasia tidak tersimpan di database atau terlihat di browser.</p>
     </section>
 </template>

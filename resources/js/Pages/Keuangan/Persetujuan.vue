@@ -38,7 +38,7 @@ const detail = (p) => {
         <Kpi label="Penerusan titipan" :value="pending.filter((p) => p.type === 'penerusan').length" />
         <Kpi label="Komisi agen" :value="pending.filter((p) => p.type === 'komisi').length" />
     </section>
-    <p v-if="!canDecide" role="note" style="margin:0;padding:10px 12px;border-radius:10px;background:#FCF3DC;color:#7A5200;font-size:13.5px;font-weight:600">Hanya direktur yang bisa menyetujui atau menolak. Anda bisa melihat antrean.</p>
+    <p v-if="!canDecide" role="note" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--warning-soft);color:var(--warning);font-size:13.5px;font-weight:600">Hanya direktur yang bisa menyetujui atau menolak. Anda bisa melihat antrean.</p>
     <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
             <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -50,12 +50,12 @@ const detail = (p) => {
                 <button class="btnp" :disabled="!sel.length" @click="approve(sel)">Setujui yang dicentang ({{ sel.length }})</button>
             </div>
         </div>
-        <article v-for="p in pending" :key="p.id" style="border:1px solid #E3E7EE;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+        <article v-for="p in pending" :key="p.id" style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;gap:12px;align-items:flex-start">
                 <input v-if="canDecide" v-model="sel" type="checkbox" :value="p.id" :aria-label="`Pilih ${p.title}`" style="margin-top:4px;width:18px;height:18px">
                 <div style="flex:1;min-width:0">
-                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="badge" style="background:#E8F0FB;color:#1F4F8A">{{ TYPES[p.type] }}</span><b>{{ p.title }}</b></div>
-                    <div style="font-size:13px;color:#5B6678;margin-top:4px">{{ detail(p) }} · diajukan {{ p.requester?.name || 'sistem' }} {{ datetime(p.created_at) }}</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="badge" style="background:var(--info-soft);color:var(--info)">{{ TYPES[p.type] }}</span><b>{{ p.title }}</b></div>
+                    <div style="font-size:13px;color:var(--ink-muted);margin-top:4px">{{ detail(p) }} · diajukan {{ p.requester?.name || 'sistem' }} {{ datetime(p.created_at) }}</div>
                 </div>
                 <span class="num" style="font-weight:800;font-size:17px">{{ rp(p.amount) }}</span>
             </div>
@@ -69,12 +69,12 @@ const detail = (p) => {
                 <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btns" @click="rejecting = null">Batal</button><button class="btnd" @click="reject(p)">Tolak pengajuan</button></div>
             </div>
         </article>
-        <p v-if="!pending.length" style="margin:0;padding:24px;text-align:center;color:#5B6678">Tidak ada pengajuan yang menunggu. 👍</p>
+        <p v-if="!pending.length" style="margin:0;padding:24px;text-align:center;color:var(--ink-muted)">Tidak ada pengajuan yang menunggu. 👍</p>
     </section>
     <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px">
         <h2 style="margin:0;font-size:16px;font-weight:700">Riwayat keputusan</h2>
         <div style="overflow-x:auto"><table class="tbl"><thead><tr><th class="th">Waktu</th><th class="th">Pengajuan</th><th class="th num">Nominal</th><th class="th">Keputusan</th><th class="th">Oleh</th></tr></thead>
-            <tbody><tr v-for="h in history" :key="h.id"><td class="td" style="white-space:nowrap">{{ datetime(h.decided_at) }}</td><td class="td">{{ h.title }}<div v-if="h.reason" style="font-size:12.5px;color:#A3261B">Alasan: {{ h.reason }}</div></td>
+            <tbody><tr v-for="h in history" :key="h.id"><td class="td" style="white-space:nowrap">{{ datetime(h.decided_at) }}</td><td class="td">{{ h.title }}<div v-if="h.reason" style="font-size:12.5px;color:var(--danger)">Alasan: {{ h.reason }}</div></td>
                 <td class="td num">{{ rp(h.amount) }}</td><td class="td"><Badge :status="h.status" /></td><td class="td">{{ h.decider?.name }}</td></tr></tbody></table></div>
     </section>
 </template>

@@ -43,27 +43,27 @@ const ticks = computed(() => [0, 0.25, 0.5, 0.75, 1].map((f) => max.value * f / 
 <template>
     <div style="display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
-            <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:#3D4757">
+            <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-muted)">
                 <span v-for="s in series" :key="s.name" style="display:inline-flex;align-items:center;gap:6px"><span :style="`width:10px;height:10px;border-radius:3px;background:${s.color}`" />{{ s.name }}</span>
-                <span v-if="line" style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed #0F1B2D" />{{ lineLabel || 'Target' }}</span>
+                <span v-if="line" style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;border-top:2px dashed var(--ink)" />{{ lineLabel || 'Target' }}</span>
             </div>
-            <div role="group" aria-label="Tampilan grafik" style="display:inline-flex;gap:2px;padding:3px;background:#EEF1F5;border-radius:10px">
+            <div role="group" aria-label="Tampilan grafik" style="display:inline-flex;gap:2px;padding:3px;background:var(--surface-200);border-radius:10px">
                 <button v-for="v in [['chart', 'Grafik'], ['table', 'Tabel']]" :key="v[0]" :aria-pressed="view === v[0]" @click="view = v[0]"
-                    :style="`min-height:30px;padding:0 12px;border:0;border-radius:8px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;${view === v[0] ? 'background:#fff;color:#12355B' : 'background:transparent;color:#4A5568'}`">{{ v[1] }}</button>
+                    :style="`min-height:30px;padding:0 12px;border:0;border-radius:8px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;${view === v[0] ? 'background:var(--surface-100);color:var(--brand)' : 'background:transparent;color:var(--ink-muted)'}`">{{ v[1] }}</button>
             </div>
         </div>
         <div v-if="view === 'chart'" style="position:relative">
             <svg :viewBox="`0 0 ${W} ${height}`" width="100%" role="img" :aria-label="title || 'Grafik'">
                 <g v-for="t in ticks" :key="t">
-                    <line :x1="P.l" :x2="W - P.r" :y1="y(t)" :y2="y(t)" stroke="#EEF1F5" />
-                    <text :x="P.l - 6" :y="y(t) + 4" text-anchor="end" font-size="10.5" fill="#5B6678">{{ short(t).replace('Rp ', '') }}</text>
+                    <line :x1="P.l" :x2="W - P.r" :y1="y(t)" :y2="y(t)" stroke="var(--surface-200)" />
+                    <text :x="P.l - 6" :y="y(t) + 4" text-anchor="end" font-size="10.5" fill="var(--ink-muted)">{{ short(t).replace('Rp ', '') }}</text>
                 </g>
                 <rect v-for="(b, n) in bars" :key="n" :x="b.x" :y="b.y" :width="b.w" :height="b.h" :fill="b.color" rx="3"
                     @mouseenter="hover = b" @mouseleave="hover = null" :opacity="hover && hover.i !== b.i ? 0.55 : 1" />
-                <line v-if="line" :x1="P.l" :x2="W - P.r" :y1="y(line)" :y2="y(line)" stroke="#0F1B2D" stroke-dasharray="5 4" stroke-width="1.5" />
-                <text v-for="(l, i) in labels" :key="l" :x="P.l + i * slot + slot / 2" :y="height - 8" text-anchor="middle" font-size="11" fill="#5B6678">{{ l }}</text>
+                <line v-if="line" :x1="P.l" :x2="W - P.r" :y1="y(line)" :y2="y(line)" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5" />
+                <text v-for="(l, i) in labels" :key="l" :x="P.l + i * slot + slot / 2" :y="height - 8" text-anchor="middle" font-size="11" fill="var(--ink-muted)">{{ l }}</text>
             </svg>
-            <div v-if="hover" style="position:absolute;top:4px;right:8px;background:#0F1B2D;color:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;pointer-events:none">
+            <div v-if="hover" style="position:absolute;top:4px;right:8px;background:var(--ink);color:var(--surface-100);border-radius:8px;padding:6px 10px;font-size:12.5px;pointer-events:none">
                 {{ labels[hover.i] }} · {{ series[hover.k].name }}: <b>{{ rp(hover.v) }}</b>
             </div>
         </div>

@@ -40,17 +40,17 @@ const voidInv = (i) => { if (confirm(`Batalkan tagihan ${i.number}? Jurnalnya ak
 
     <section class="grid-kpi">
         <Kpi dark label="Piutang terbuka" :value="rp(kpi.open)" :sub="`${kpi.count} tagihan`" />
-        <Kpi label="Lewat tempo" :value="rp(aging.d30 + aging.d60 + aging.d90)" color="#A3261B" @click="go('overdue')" />
+        <Kpi label="Lewat tempo" :value="rp(aging.d30 + aging.d60 + aging.d90)" color="var(--danger)" @click="go('overdue')" />
         <Kpi label="Diterima bulan ini" :value="rp(kpi.paidMonth)" />
         <div class="kpi"><span class="kl">Umur piutang</span>
-            <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;background:#EEF1F5">
-                <div v-for="(c, k) in { current: '#2C6BB5', d30: '#E0A100', d60: '#C2410C', d90: '#A3261B' }" :key="k" :style="`width:${(aging[k] / agingTotal) * 100}%;background:${c}`" :title="k" />
+            <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--surface-200)">
+                <div v-for="(c, k) in { current: '#2C6BB5', d30: 'var(--warning)', d60: 'var(--accent)', d90: 'var(--danger)' }" :key="k" :style="`width:${(aging[k] / agingTotal) * 100}%;background:${c}`" :title="k" />
             </div>
             <span class="ks">Belum jatuh tempo {{ rp(aging.current) }} · 1–30 hr {{ rp(aging.d30) }} · 31–60 hr {{ rp(aging.d60) }} · &gt;60 hr {{ rp(aging.d90) }}</span>
         </div>
     </section>
 
-    <form v-if="showNew" class="card" aria-label="Buat tagihan" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:#B9CBE3" @submit.prevent="saveNew">
+    <form v-if="showNew" class="card" aria-label="Buat tagihan" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:var(--border-strong)" @submit.prevent="saveNew">
         <h2 style="margin:0;font-size:16px;font-weight:700">Tagihan baru</h2>
         <div class="grid-form">
             <label class="fl">Siswa *<select v-model="nf.student_id" class="in" required><option value="">— pilih —</option><option v-for="s in students" :key="s.id" :value="s.id">{{ s.name }} · {{ s.code }}</option></select></label>
@@ -59,7 +59,7 @@ const voidInv = (i) => { if (confirm(`Batalkan tagihan ${i.number}? Jurnalnya ak
             <label class="fl">Jatuh tempo *<input v-model="nf.due_date" type="date" class="in"><span v-if="nf.errors.due_date" class="err">{{ nf.errors.due_date }}</span></label>
         </div>
         <label class="fl">Keterangan *<input v-model="nf.description" class="in" required placeholder="Mis. Biaya layanan Global Edu Malaysia"></label>
-        <p v-if="nf.kind === 'titipan'" style="margin:0;font-size:13px;color:#7A5200;background:#FCF3DC;padding:8px 10px;border-radius:8px">Tagihan titipan dicatat sebagai <b>utang dana titipan</b>, bukan pendapatan. Pembayarannya wajib masuk rekening penampung.</p>
+        <p v-if="nf.kind === 'titipan'" style="margin:0;font-size:13px;color:var(--warning);background:var(--warning-soft);padding:8px 10px;border-radius:8px">Tagihan titipan dicatat sebagai <b>utang dana titipan</b>, bukan pendapatan. Pembayarannya wajib masuk rekening penampung.</p>
         <div style="overflow-x:auto"><table class="tbl">
             <thead><tr><th class="th">Rincian</th><th class="th">Akun</th><th class="th">Mata uang</th><th class="th num">Valas</th><th class="th num">Kurs</th><th class="th num">Rupiah</th><th class="th" /></tr></thead>
             <tbody><tr v-for="(it, n) in nf.items" :key="n">
@@ -80,9 +80,9 @@ const voidInv = (i) => { if (confirm(`Batalkan tagihan ${i.number}? Jurnalnya ak
         <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btns" @click="showNew = false">Batal</button><button class="btnp" :disabled="nf.processing">Buat tagihan</button></div>
     </form>
 
-    <form v-if="payFor" class="card" aria-label="Terima pembayaran" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:#B9CBE3" @submit.prevent="savePay">
+    <form v-if="payFor" class="card" aria-label="Terima pembayaran" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:var(--border-strong)" @submit.prevent="savePay">
         <h2 style="margin:0;font-size:16px;font-weight:700">Terima pembayaran · {{ payFor.number }} · {{ payFor.student.name }}</h2>
-        <p style="margin:0;font-size:13.5px;color:#3D4757">Sisa tagihan <b>{{ rp(payFor.balance) }}</b>{{ payFor.kind === 'titipan' ? ' · dana titipan → rekening penampung' : '' }}</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-muted)">Sisa tagihan <b>{{ rp(payFor.balance) }}</b>{{ payFor.kind === 'titipan' ? ' · dana titipan → rekening penampung' : '' }}</p>
         <div class="grid-form">
             <label class="fl">Tanggal<input v-model="pf.date" type="date" class="in"></label>
             <label class="fl">Nominal<input v-model.number="pf.amount" type="number" min="1" class="in"><span v-if="over" role="alert" class="err">Nominal melebihi sisa tagihan.</span><span v-else-if="pf.errors.amount" class="err">{{ pf.errors.amount }}</span></label>
@@ -106,14 +106,14 @@ const voidInv = (i) => { if (confirm(`Batalkan tagihan ${i.number}? Jurnalnya ak
             <thead><tr><th class="th">Nomor</th><th class="th">Siswa</th><th class="th">Keterangan</th><th class="th">Jenis</th><th class="th">Jatuh tempo</th><th class="th num">Total</th><th class="th num">Sisa</th><th class="th">Status</th><th class="th"><span class="sr">Aksi</span></th></tr></thead>
             <tbody><tr v-for="i in invoices.data" :key="i.id">
                 <td class="td" style="font-weight:600;white-space:nowrap">{{ i.number }}</td><td class="td"><Link :href="`/siswa/${i.student.id}`" style="text-decoration:none;font-weight:600">{{ i.student.name }}</Link></td>
-                <td class="td">{{ i.description }}</td><td class="td"><span class="badge" :style="i.kind === 'titipan' ? 'background:#FCF3DC;color:#7A5200' : 'background:#E8F0FB;color:#1F4F8A'">{{ i.kind === 'titipan' ? 'Titipan' : 'Layanan' }}</span></td>
-                <td class="td" style="white-space:nowrap" :style="['unpaid', 'partial'].includes(i.status) && new Date(i.due_date) < new Date(today()) ? 'color:#A3261B;font-weight:700' : ''">{{ date(i.due_date) }}</td>
+                <td class="td">{{ i.description }}</td><td class="td"><span class="badge" :style="i.kind === 'titipan' ? 'background:var(--warning-soft);color:var(--warning)' : 'background:var(--info-soft);color:var(--info)'">{{ i.kind === 'titipan' ? 'Titipan' : 'Layanan' }}</span></td>
+                <td class="td" style="white-space:nowrap" :style="['unpaid', 'partial'].includes(i.status) && new Date(i.due_date) < new Date(today()) ? 'color:var(--danger);font-weight:700' : ''">{{ date(i.due_date) }}</td>
                 <td class="td num">{{ rp(i.total) }}</td><td class="td num" style="font-weight:700">{{ rp(i.balance) }}</td><td class="td"><Badge :status="i.status" /></td>
                 <td class="td" style="white-space:nowrap;text-align:right">
                     <button v-if="['unpaid', 'partial'].includes(i.status)" class="btnx" @click="openPay(i)">Terima</button>
                     <button v-if="i.status === 'unpaid'" class="btnx" style="margin-left:6px" @click="voidInv(i)">Batalkan</button>
                 </td>
-            </tr><tr v-if="!invoices.data.length"><td class="td" colspan="9" style="text-align:center;color:#5B6678;padding:24px">Tidak ada tagihan.</td></tr></tbody>
+            </tr><tr v-if="!invoices.data.length"><td class="td" colspan="9" style="text-align:center;color:var(--ink-muted);padding:24px">Tidak ada tagihan.</td></tr></tbody>
         </table></div>
         <Pagination :meta="invoices" />
     </section>

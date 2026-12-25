@@ -26,13 +26,13 @@ const LABEL = { in: 'Kas masuk', out: 'Kas keluar', transfer: 'Transfer / konver
         <template #actions><button v-for="(l, k) in LABEL" :key="k" :class="k === 'transfer' ? 'btnp' : 'btns'" @click="open(k)">{{ l }}</button></template>
     </PageHeader>
     <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-        <button v-for="a in accounts" :key="a.id" class="kpi" :aria-pressed="selected === a.id" @click="pick(a.id)" :style="`text-align:left;cursor:pointer;font:inherit;${selected === a.id ? 'border-color:#12355B;box-shadow:0 0 0 2px #12355B inset' : ''}`">
+        <button v-for="a in accounts" :key="a.id" class="kpi" :aria-pressed="selected === a.id" @click="pick(a.id)" :style="`text-align:left;cursor:pointer;font:inherit;${selected === a.id ? 'border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset' : ''}`">
             <span class="kl">{{ a.name }}</span><span class="kv" style="font-size:20px">{{ rp(a.balance) }}</span>
             <span class="ks">{{ a.fx !== null ? fx(a.fx, a.currency) + ' · ' : '' }}{{ a.code }}{{ a.no ? ' · ' + a.no : '' }}</span>
         </button>
-        <div class="kpi" style="background:#12355B;border-color:#12355B;color:#fff"><span class="kl" style="color:#C9D6E6">Total setara Rupiah</span><span class="kv" style="font-size:20px">{{ rp(total) }}</span><span class="ks" style="color:#C9D6E6">termasuk rekening penampung titipan</span></div>
+        <div class="kpi" style="background:var(--brand);border-color:var(--brand);color:var(--on-brand)"><span class="kl" style="color:var(--on-brand);opacity:.8">Total setara Rupiah</span><span class="kv" style="font-size:20px;color:var(--on-brand)">{{ rp(total) }}</span><span class="ks" style="color:var(--on-brand);opacity:.8">termasuk rekening penampung titipan</span></div>
     </section>
-    <form v-if="kind" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:#B9CBE3" @submit.prevent="save">
+    <form v-if="kind" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:var(--border-strong)" @submit.prevent="save">
         <h2 style="margin:0;font-size:16px;font-weight:700">{{ LABEL[kind] }}</h2>
         <div class="grid-form">
             <label class="fl">Tanggal<input v-model="form.date" type="date" class="in"></label>
@@ -46,13 +46,13 @@ const LABEL = { in: 'Kas masuk', out: 'Kas keluar', transfer: 'Transfer / konver
             </template>
         </div>
         <label class="fl">Keterangan *<input v-model="form.description" class="in" required placeholder="Mis. Pindah dana Xendit ke penampung"></label>
-        <p v-if="kind === 'transfer' && form.counter_amount && form.counter_amount !== form.amount" style="margin:0;font-size:13px;color:#5B6678">Selisih {{ rp(form.counter_amount - form.amount) }} dicatat sebagai {{ form.counter_amount > form.amount ? 'laba' : 'rugi' }} selisih kurs.</p>
+        <p v-if="kind === 'transfer' && form.counter_amount && form.counter_amount !== form.amount" style="margin:0;font-size:13px;color:var(--ink-muted)">Selisih {{ rp(form.counter_amount - form.amount) }} dicatat sebagai {{ form.counter_amount > form.amount ? 'laba' : 'rugi' }} selisih kurs.</p>
         <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btns" @click="kind = null">Batal</button><button class="btnp" :disabled="form.processing || insufficient">Simpan</button></div>
     </form>
     <section class="card" style="padding:18px 20px;min-width:0"><h2 style="margin:0 0 10px;font-size:16px;font-weight:700">Mutasi {{ selected ? '· ' + accounts.find((a) => a.id === selected)?.name : 'semua rekening' }}</h2><div style="overflow-x:auto"><table class="tbl">
         <thead><tr><th class="th">Tanggal</th><th class="th">Jurnal</th><th class="th">Keterangan</th><th class="th">Sumber</th><th class="th">Rekening</th><th class="th num">Masuk</th><th class="th num">Keluar</th></tr></thead>
         <tbody><tr v-for="(m, i) in mutations" :key="i"><td class="td" style="white-space:nowrap">{{ date(m.date) }}</td><td class="td" style="white-space:nowrap">{{ m.number }}</td><td class="td">{{ m.description }}</td><td class="td">{{ Journal[m.source] || m.source }}</td><td class="td">{{ m.account }}</td>
-            <td class="td num" style="color:#17633D">{{ Number(m.debit) ? rp(m.debit) : '' }}</td><td class="td num" style="color:#A3261B">{{ Number(m.credit) ? rp(m.credit) : '' }}</td></tr>
-            <tr v-if="!mutations.length"><td class="td" colspan="7" style="color:#5B6678">Belum ada mutasi.</td></tr></tbody>
+            <td class="td num" style="color:var(--success)">{{ Number(m.debit) ? rp(m.debit) : '' }}</td><td class="td num" style="color:var(--danger)">{{ Number(m.credit) ? rp(m.credit) : '' }}</td></tr>
+            <tr v-if="!mutations.length"><td class="td" colspan="7" style="color:var(--ink-muted)">Belum ada mutasi.</td></tr></tbody>
     </table></div></section>
 </template>

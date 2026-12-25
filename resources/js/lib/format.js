@@ -30,19 +30,19 @@ export const today = () => {
 
 export const STATUS = {
     // tagihan
-    unpaid: ['Belum bayar', '#FDECEA', '#A3261B'], partial: ['Sebagian', '#FCF3DC', '#7A5200'], paid: ['Lunas', '#E5F4EC', '#17633D'], void: ['Batal', '#EEF1F5', '#3D4757'],
+    unpaid: ['Belum bayar', 'var(--danger-soft)', 'var(--danger)'], partial: ['Sebagian', 'var(--warning-soft)', 'var(--warning)'], paid: ['Lunas', 'var(--success-soft)', 'var(--success)'], void: ['Batal', 'var(--surface-200)', 'var(--ink-muted)'],
     // persetujuan / biaya
-    pending: ['Menunggu', '#FCF3DC', '#7A5200'], approved: ['Disetujui', '#E5F4EC', '#17633D'], rejected: ['Ditolak', '#FDECEA', '#A3261B'],
+    pending: ['Menunggu', 'var(--warning-soft)', 'var(--warning)'], approved: ['Disetujui', 'var(--success-soft)', 'var(--success)'], rejected: ['Ditolak', 'var(--danger-soft)', 'var(--danger)'],
     // dokumen
-    none: ['Belum ada', '#EEF1F5', '#3D4757'], review: ['Menunggu review', '#FCF3DC', '#7A5200'], revision: ['Perlu revisi', '#FDECEA', '#A3261B'], verified: ['Terverifikasi', '#E5F4EC', '#17633D'],
+    none: ['Belum ada', 'var(--surface-200)', 'var(--ink-muted)'], review: ['Menunggu review', 'var(--warning-soft)', 'var(--warning)'], revision: ['Perlu revisi', 'var(--danger-soft)', 'var(--danger)'], verified: ['Terverifikasi', 'var(--success-soft)', 'var(--success)'],
     // link bayar
-    expired: ['Kedaluwarsa', '#EEF1F5', '#3D4757'], failed: ['Gagal', '#FDECEA', '#A3261B'],
+    expired: ['Kedaluwarsa', 'var(--surface-200)', 'var(--ink-muted)'], failed: ['Gagal', 'var(--danger-soft)', 'var(--danger)'],
     // komisi kampus
-    recognized: ['Diakui', '#E8F0FB', '#1F4F8A'], received: ['Diterima', '#E5F4EC', '#17633D'],
+    recognized: ['Diakui', 'var(--info-soft)', 'var(--info)'], received: ['Diterima', 'var(--success-soft)', 'var(--success)'],
     // WA
-    sent: ['Terkirim', '#E5F4EC', '#17633D'], logged: ['Dicatat (uji)', '#E8F0FB', '#1F4F8A'], queued: ['Antre', '#FCF3DC', '#7A5200'],
+    sent: ['Terkirim', 'var(--success-soft)', 'var(--success)'], logged: ['Dicatat (uji)', 'var(--info-soft)', 'var(--info)'], queued: ['Antre', 'var(--warning-soft)', 'var(--warning)'],
     // lead
-    new: ['Baru', '#E8F0FB', '#1F4F8A'], contacted: ['Dihubungi', '#FCF3DC', '#7A5200'], consult: ['Konsultasi', '#F1ECFA', '#5B3FA0'], converted: ['Jadi siswa', '#E5F4EC', '#17633D'], lost: ['Batal', '#EEF1F5', '#3D4757'],
+    new: ['Baru', 'var(--info-soft)', 'var(--info)'], contacted: ['Dihubungi', 'var(--warning-soft)', 'var(--warning)'], consult: ['Konsultasi', 'var(--brand-soft)', 'var(--brand)'], converted: ['Jadi siswa', 'var(--success-soft)', 'var(--success)'], lost: ['Batal', 'var(--surface-200)', 'var(--ink-muted)'],
     // program/mitra
-    active: ['Aktif', '#E5F4EC', '#17633D'], draft: ['Draf', '#EEF1F5', '#3D4757'], closed: ['Ditutup', '#EEF1F5', '#3D4757'], inactive: ['Nonaktif', '#EEF1F5', '#3D4757'],
+    active: ['Aktif', 'var(--success-soft)', 'var(--success)'], draft: ['Draf', 'var(--surface-200)', 'var(--ink-muted)'], closed: ['Ditutup', 'var(--surface-200)', 'var(--ink-muted)'], inactive: ['Nonaktif', 'var(--surface-200)', 'var(--ink-muted)'],
 };

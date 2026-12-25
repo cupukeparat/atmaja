@@ -39,9 +39,9 @@ const saveVisa = (v) => vf.put(`/visa/${v.id}`, { preserveScroll: true, onSucces
 const newVisa = useForm({ student_id: '', route: 'my', application_no: '', target_departure: '' });
 const showNewVisa = ref(false);
 const addVisa = () => newVisa.post('/visa', { preserveScroll: true, onSuccess: () => { newVisa.reset(); showNewVisa.value = false; } });
-const routeStyle = { my: 'background:#E8F0FB;color:#1F4F8A', cn: 'background:#F1ECFA;color:#5B3FA0', ri: 'background:#FDF0E1;color:#9A4A08' };
+const routeStyle = { my: 'background:var(--info-soft);color:var(--info)', cn: 'background:var(--brand-soft);color:var(--brand)', ri: 'background:var(--accent-soft);color:var(--accent)' };
 
-const lvl = (x) => (x.days <= 60 ? ['#FDECEA', '#A3261B'] : x.days <= 180 ? ['#FCF3DC', '#7A5200'] : ['#E5F4EC', '#17633D']);
+const lvl = (x) => (x.days <= 60 ? ['var(--danger-soft)', 'var(--danger)'] : x.days <= 180 ? ['var(--warning-soft)', 'var(--warning)'] : ['var(--success-soft)', 'var(--success)']);
 </script>
 
 <template>
@@ -49,7 +49,7 @@ const lvl = (x) => (x.days <= 60 ? ['#FDECEA', '#A3261B'] : x.days <= 180 ? ['#F
         <template #actions><button class="btnp" @click="showUp = !showUp" :aria-expanded="showUp">{{ showUp ? 'Tutup form' : '+ Unggah dokumen' }}</button></template>
     </PageHeader>
 
-    <form v-if="showUp" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:#B9CBE3" @submit.prevent="sendUp">
+    <form v-if="showUp" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:var(--border-strong)" @submit.prevent="sendUp">
         <h2 style="margin:0;font-size:16px;font-weight:700">Unggah dokumen siswa</h2>
         <div class="grid-form">
             <label class="fl">Siswa<select v-model="up.student_id" class="in"><option v-for="s in students" :key="s.id" :value="s.id">{{ s.name }} · {{ s.code }}</option></select></label>
@@ -64,9 +64,9 @@ const lvl = (x) => (x.days <= 60 ? ['#FDECEA', '#A3261B'] : x.days <= 180 ? ['#F
 
     <section class="grid-kpi" aria-label="Ringkasan">
         <Kpi label="Menunggu review" :value="`${counts.review} berkas`" sub="target diperiksa ≤ 2 hari kerja" />
-        <Kpi label="Perlu revisi / belum ada" :value="`${counts.fix} berkas`" color="#A3261B" sub="pengingat dikirim via WhatsApp" />
+        <Kpi label="Perlu revisi / belum ada" :value="`${counts.fix} berkas`" color="var(--danger)" sub="pengingat dikirim via WhatsApp" />
         <Kpi label="Visa dalam proses" :value="`${counts.visa} siswa`" sub="Malaysia, Tiongkok & inbound RI" />
-        <Kpi label="Habis ≤ 60 hari" :value="`${counts.exp60} dokumen`" color="#C2410C" sub="paspor, student pass, ITAS" />
+        <Kpi label="Habis ≤ 60 hari" :value="`${counts.exp60} dokumen`" color="var(--accent)" sub="paspor, student pass, ITAS" />
     </section>
 
     <Tabs v-model="tab" :tabs="tabs" />
@@ -81,24 +81,24 @@ const lvl = (x) => (x.days <= 60 ? ['#FDECEA', '#A3261B'] : x.days <= 180 ? ['#F
         <div style="overflow-x:auto"><table class="tbl">
             <thead><tr><th class="th">Siswa</th><th class="th">Dokumen</th><th class="th">Tujuan</th><th class="th">Diunggah</th><th class="th">Status</th><th class="th"><span class="sr">Aksi</span></th></tr></thead>
             <tbody><template v-for="d in docs.data" :key="d.id">
-                <tr :style="open === d.id ? 'background:#F2F6FC' : ''">
-                    <td class="td"><Link :href="`/siswa/${d.student.id}`" style="font-weight:700;text-decoration:none">{{ d.student.name }}</Link><div style="font-size:12px;color:#5B6678">{{ d.student.code }}</div></td>
-                    <td class="td"><div style="font-weight:600">{{ d.type }}</div><div style="font-size:12.5px;color:#5B6678">{{ d.description || '' }}</div></td>
-                    <td class="td" style="color:#3D4757">{{ d.student.destination }}</td><td class="td" style="white-space:nowrap">{{ date(d.uploaded_at) }}</td>
+                <tr :style="open === d.id ? 'background:var(--brand-soft)' : ''">
+                    <td class="td"><Link :href="`/siswa/${d.student.id}`" style="font-weight:700;text-decoration:none">{{ d.student.name }}</Link><div style="font-size:12px;color:var(--ink-muted)">{{ d.student.code }}</div></td>
+                    <td class="td"><div style="font-weight:600">{{ d.type }}</div><div style="font-size:12.5px;color:var(--ink-muted)">{{ d.description || '' }}</div></td>
+                    <td class="td" style="color:var(--ink-muted)">{{ d.student.destination }}</td><td class="td" style="white-space:nowrap">{{ date(d.uploaded_at) }}</td>
                     <td class="td"><Badge :status="d.status" /></td>
                     <td class="td" style="text-align:right;white-space:nowrap">
                         <button v-if="d.status === 'none'" class="btnx" @click="remind(d)">Ingatkan</button>
                         <button v-else class="btnx" @click="open = open === d.id ? null : d.id" :aria-expanded="open === d.id">{{ open === d.id ? 'Tutup' : d.status === 'review' ? 'Periksa' : 'Lihat' }}</button>
                     </td>
                 </tr>
-                <tr v-if="open === d.id"><td class="td" colspan="6" style="background:#F7FAFE">
+                <tr v-if="open === d.id"><td class="td" colspan="6" style="background:var(--surface-200)">
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start">
-                        <div style="height:200px;border:1px dashed #B9CBE3;border-radius:10px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center">
+                        <div style="height:200px;border:1px dashed var(--border-strong);border-radius:10px;background:var(--surface-100);overflow:hidden;display:flex;align-items:center;justify-content:center">
                             <iframe v-if="d.file_path" :src="`/dokumen/${d.id}/berkas`" title="Pratinjau berkas" style="width:100%;height:100%;border:0" />
-                            <span v-else style="color:#5B6678;font-size:13px">Belum ada berkas</span>
+                            <span v-else style="color:var(--ink-muted);font-size:13px">Belum ada berkas</span>
                         </div>
                         <div style="display:flex;flex-direction:column;gap:10px">
-                            <p v-if="d.status === 'revision' && d.note" style="margin:0;font-size:13px;color:#A3261B;font-weight:600">Catatan revisi terakhir: {{ d.note }}</p>
+                            <p v-if="d.status === 'revision' && d.note" style="margin:0;font-size:13px;color:var(--danger);font-weight:600">Catatan revisi terakhir: {{ d.note }}</p>
                             <a v-if="d.file_path" :href="`/dokumen/${d.id}/berkas`" target="_blank" style="font-size:13px">Buka berkas di tab baru</a>
                             <label class="fl">Catatan untuk siswa (wajib jika minta revisi)<textarea v-model="note.note" rows="2" class="in" placeholder="Mis. terjemahan harus dari penerjemah tersumpah" /></label>
                             <span v-if="note.errors.note" role="alert" class="err">{{ note.errors.note }}</span>
@@ -111,15 +111,15 @@ const lvl = (x) => (x.days <= 60 ? ['#FDECEA', '#A3261B'] : x.days <= 180 ? ['#F
                 </td></tr>
             </template></tbody>
         </table></div>
-        <p v-if="!docs.data.length" style="margin:0;padding:20px;text-align:center;color:#5B6678">Tidak ada berkas dengan status ini.</p>
+        <p v-if="!docs.data.length" style="margin:0;padding:20px;text-align:center;color:var(--ink-muted)">Tidak ada berkas dengan status ini.</p>
         <Pagination :meta="docs" />
     </section>
 
     <template v-if="tab === 'visa'">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-            <div role="group" aria-label="Rute" style="display:inline-flex;gap:2px;padding:3px;background:#EEF1F5;border-radius:10px">
+            <div role="group" aria-label="Rute" style="display:inline-flex;gap:2px;padding:3px;background:var(--surface-200);border-radius:10px">
                 <button v-for="r in [['all', 'Semua'], ['my', 'Malaysia'], ['cn', 'Tiongkok'], ['ri', 'Inbound RI']]" :key="r[0]" :aria-pressed="route === r[0]" @click="route = r[0]"
-                    :style="`min-height:36px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;${route === r[0] ? 'background:#fff;color:#12355B;box-shadow:0 1px 2px rgba(15,27,45,.12)' : 'background:transparent;color:#4A5568'}`">{{ r[1] }}</button>
+                    :style="`min-height:36px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;${route === r[0] ? 'background:var(--surface-100);color:var(--brand);box-shadow:0 1px 2px rgba(15,27,45,.12)' : 'background:transparent;color:var(--ink-muted)'}`">{{ r[1] }}</button>
             </div>
             <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
                 <label style="display:flex;gap:6px;align-items:center;font-size:13.5px"><input v-model="notify" type="checkbox"> Kirim update WA ke wali saat tahap selesai</label>
@@ -135,21 +135,21 @@ const lvl = (x) => (x.days <= 60 ? ['#FDECEA', '#A3261B'] : x.days <= 180 ? ['#F
             </div>
             <div style="display:flex;justify-content:flex-end"><button class="btnp" :disabled="newVisa.processing">Tambah</button></div>
         </form>
-        <p style="margin:0;font-size:13px;color:#5B6678">Urutan tahap adalah contoh; sesuaikan dengan ketentuan terbaru tiap negara di <code>config/atmaja.php</code>. Status EMGS bisa dicek di tracker EMGS memakai nomor paspor.</p>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted)">Urutan tahap adalah contoh; sesuaikan dengan ketentuan terbaru tiap negara di <code>config/atmaja.php</code>. Status EMGS bisa dicek di tracker EMGS memakai nomor paspor.</p>
         <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:14px">
             <article v-for="v in shownVisas" :key="v.id" class="card" style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">
                 <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-                    <div><Link :href="`/siswa/${v.student.id}`" style="font-weight:700;font-size:15px;text-decoration:none">{{ v.student.name }}</Link><div style="font-size:12.5px;color:#5B6678">{{ v.student.destination }} · berangkat {{ v.target || v.student.intake || '—' }}</div></div>
+                    <div><Link :href="`/siswa/${v.student.id}`" style="font-weight:700;font-size:15px;text-decoration:none">{{ v.student.name }}</Link><div style="font-size:12.5px;color:var(--ink-muted)">{{ v.student.destination }} · berangkat {{ v.target || v.student.intake || '—' }}</div></div>
                     <span class="badge" :style="routeStyle[v.route]">{{ v.routeLabel }}</span>
                 </div>
                 <ol aria-label="Tahap visa" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
                     <li v-for="(l, k) in v.steps" :key="k" style="display:flex;align-items:center;gap:10px;font-size:13.5px">
-                        <span aria-hidden="true" :style="`width:20px;height:20px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;box-sizing:border-box;${k < v.current ? 'background:#1E7A4C;color:#fff' : k === v.current ? 'background:#EA580C;color:#fff' : 'background:#fff;border:1.5px solid #C8D0DB'}`">{{ k < v.current ? '✓' : k === v.current ? '•' : '' }}</span>
-                        <span :style="k === v.current ? 'font-weight:700;color:#C2410C' : k < v.current ? 'color:#3D4757' : 'color:#8A94A6'">{{ l }}</span>
+                        <span aria-hidden="true" :style="`width:20px;height:20px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;box-sizing:border-box;${k < v.current ? 'background:var(--success);color:#fff' : k === v.current ? 'background:var(--accent);color:#fff' : 'background:var(--surface-100);border:1.5px solid var(--border-strong)'}`">{{ k < v.current ? '✓' : k === v.current ? '•' : '' }}</span>
+                        <span :style="k === v.current ? 'font-weight:700;color:var(--accent)' : k < v.current ? 'color:var(--ink-muted)' : 'color:var(--ink-subtle)'">{{ l }}</span>
                         <span class="sr">{{ k < v.current ? '(selesai)' : k === v.current ? '(tahap sekarang)' : '(belum)' }}</span>
                     </li>
                 </ol>
-                <p style="margin:0;font-size:13px;color:#3D4757;background:#F4F6F9;border-radius:8px;padding:8px 10px">
+                <p style="margin:0;font-size:13px;color:var(--ink-muted);background:var(--surface-0);border-radius:8px;padding:8px 10px">
                     <template v-if="v.application_no">No. aplikasi <b>{{ v.application_no }}</b> · </template>{{ v.done ? 'Semua tahap selesai.' : (v.notes || 'Belum ada catatan.') }}
                 </p>
                 <div v-if="editVisa === v.id" class="panel">
@@ -164,17 +164,17 @@ const lvl = (x) => (x.days <= 60 ? ['#FDECEA', '#A3261B'] : x.days <= 180 ? ['#F
                 </div>
             </article>
         </section>
-        <p v-if="!shownVisas.length" style="margin:0;color:#5B6678">Belum ada proses visa untuk rute ini.</p>
+        <p v-if="!shownVisas.length" style="margin:0;color:var(--ink-muted)">Belum ada proses visa untuk rute ini.</p>
     </template>
 
     <section v-if="tab === 'exp'" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0">
-        <p style="margin:0;font-size:13px;color:#5B6678">Merah: habis ≤ 60 hari. Kuning: ≤ 180 hari. Paspor sebaiknya masih berlaku minimal 6 bulan saat berangkat (cek ketentuan negara tujuan).</p>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted)">Merah: habis ≤ 60 hari. Kuning: ≤ 180 hari. Paspor sebaiknya masih berlaku minimal 6 bulan saat berangkat (cek ketentuan negara tujuan).</p>
         <div style="overflow-x:auto"><table class="tbl">
             <thead><tr><th class="th">Siswa</th><th class="th">Dokumen</th><th class="th">Berlaku sampai</th><th class="th num">Sisa</th><th class="th">Intake</th></tr></thead>
             <tbody><tr v-for="x in expiring" :key="x.key">
                 <td class="td"><Link :href="`/siswa/${x.student.id}`" style="font-weight:700;text-decoration:none">{{ x.student.name }}</Link></td><td class="td">{{ x.doc }}</td>
                 <td class="td" style="white-space:nowrap">{{ date(x.until) }}</td><td class="td num"><span class="badge" :style="`background:${lvl(x)[0]};color:${lvl(x)[1]}`">{{ Math.round(x.days) }} hari</span></td><td class="td">{{ x.intake || '—' }}</td>
-            </tr><tr v-if="!expiring.length"><td class="td" colspan="5" style="color:#5B6678">Tidak ada dokumen yang habis dalam 180 hari.</td></tr></tbody>
+            </tr><tr v-if="!expiring.length"><td class="td" colspan="5" style="color:var(--ink-muted)">Tidak ada dokumen yang habis dalam 180 hari.</td></tr></tbody>
         </table></div>
     </section>
 </template>

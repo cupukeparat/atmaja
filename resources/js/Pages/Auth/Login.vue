@@ -13,7 +13,7 @@ const submit = () => form.post('/login', { onFinish: () => form.reset('password'
         <section style="flex:1 1 420px;background:#0F2A47;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;box-sizing:border-box">
             <img src="/images/atmaja-logo-white.png" alt="Atmaja Global Edu" style="width:200px;height:auto">
             <div style="display:flex;flex-direction:column;gap:12px;max-width:440px">
-                <h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Sistem Manajemen Outbound &amp; Inbound</h1>
+                <h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff">Sistem Manajemen Outbound &amp; Inbound</h1>
                 <p style="margin:0;color:#C9D6E6;font-size:15px;line-height:1.6">Siswa, dokumen &amp; visa, program &amp; mitra, tagihan, dana titipan, dan laporan keuangan dalam satu tempat.</p>
             </div>
             <span style="color:#8FA3BC;font-size:12.5px">PT Atmaja Perkasa International · Jakarta</span>
@@ -21,11 +21,11 @@ const submit = () => form.post('/login', { onFinish: () => form.reset('password'
         <section style="flex:1 1 420px;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box">
             <form @submit.prevent="submit" class="card" style="width:100%;max-width:400px;padding:28px;display:flex;flex-direction:column;gap:16px">
                 <h2 style="margin:0;font-size:22px;font-weight:800">Masuk</h2>
-                <p v-if="loggedOut" role="status" style="margin:0;padding:10px 12px;border-radius:10px;background:#E5F4EC;color:#17633D;font-size:13.5px;font-weight:600">Anda sudah keluar dengan aman.</p>
+                <p v-if="loggedOut" role="status" style="margin:0;padding:10px 12px;border-radius:10px;background:var(--success-soft);color:var(--success);font-size:13.5px;font-weight:600">Anda sudah keluar dengan aman.</p>
                 <label class="fl">Email<input v-model="form.email" type="email" class="in" autocomplete="username" required autofocus></label>
                 <label class="fl">Kata sandi<input v-model="form.password" type="password" class="in" autocomplete="current-password" required></label>
                 <span v-if="form.errors.email" role="alert" class="err">{{ form.errors.email }}</span>
-                <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#3D4757"><input v-model="form.remember" type="checkbox"> Ingat saya di perangkat ini</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-muted)"><input v-model="form.remember" type="checkbox"> Ingat saya di perangkat ini</label>
                 <button class="btnp" style="justify-content:center;height:44px" :disabled="form.processing">{{ form.processing ? 'Memeriksa…' : 'Masuk' }}</button>
             </form>
         </section>

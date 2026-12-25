@@ -27,7 +27,7 @@ form.from_account_id = accounts.value[0]?.id || '';
         <Kpi label="Menunggu persetujuan" :value="rp(kpi.pending)" />
         <Kpi label="Diteruskan tahun ini" :value="rp(kpi.yearSent)" />
     </section>
-    <form v-if="show" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:#B9CBE3" @submit.prevent="submit">
+    <form v-if="show" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:var(--border-strong)" @submit.prevent="submit">
         <h2 style="margin:0;font-size:16px;font-weight:700">Pengajuan penerusan</h2>
         <div class="grid-form">
             <label class="fl">Tanggal<input v-model="form.date" type="date" class="in"></label>
@@ -47,7 +47,7 @@ form.from_account_id = accounts.value[0]?.id || '';
                 <input v-model.number="it.amount" type="number" min="1" class="in" style="width:180px" placeholder="Rp">
                 <button type="button" class="btnx" @click="form.items.splice(n, 1)" aria-label="Hapus">✕</button>
             </div>
-            <span style="font-size:13px;color:#5B6678">Teralokasi {{ rp(alloc) }} dari {{ rp(form.amount) }}<span v-if="alloc > form.amount" class="err"> · melebihi nominal</span></span>
+            <span style="font-size:13px;color:var(--ink-muted)">Teralokasi {{ rp(alloc) }} dari {{ rp(form.amount) }}<span v-if="alloc > form.amount" class="err"> · melebihi nominal</span></span>
             <span v-if="form.errors.items" class="err">{{ form.errors.items }}</span>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btns" @click="show = false">Batal</button><button class="btnp" :disabled="form.processing || alloc > form.amount">Ajukan ke direktur</button></div>
@@ -56,6 +56,6 @@ form.from_account_id = accounts.value[0]?.id || '';
         <thead><tr><th class="th">Nomor</th><th class="th">Tanggal</th><th class="th">Tujuan</th><th class="th">Untuk</th><th class="th">Siswa</th><th class="th num">Valas</th><th class="th num">Rupiah</th><th class="th">Status</th></tr></thead>
         <tbody><tr v-for="r in remittances" :key="r.id"><td class="td" style="font-weight:600;white-space:nowrap">{{ r.number }}</td><td class="td" style="white-space:nowrap">{{ date(r.date) }}</td><td class="td">{{ r.destination }}</td><td class="td">{{ r.purpose }}</td>
             <td class="td" style="font-size:13px">{{ r.items.map((i) => i.student.name).join(', ') || '—' }}</td><td class="td num">{{ r.currency !== 'IDR' ? fx(r.fx_amount, r.currency) : '—' }}</td><td class="td num" style="font-weight:700">{{ rp(r.amount) }}</td><td class="td"><Badge :status="r.status" /></td></tr>
-            <tr v-if="!remittances.length"><td class="td" colspan="8" style="color:#5B6678">Belum ada penerusan.</td></tr></tbody>
+            <tr v-if="!remittances.length"><td class="td" colspan="8" style="color:var(--ink-muted)">Belum ada penerusan.</td></tr></tbody>
     </table></div></section>
 </template>

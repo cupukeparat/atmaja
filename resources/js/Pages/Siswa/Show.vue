@@ -71,8 +71,8 @@ const doPay = (i) => pay.post(`/keuangan/tagihan/${i.id}/bayar`, { preserveScrol
 
     <section class="card" style="padding:18px 20px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
         <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
-            <img v-if="s.photo_url" :src="s.photo_url" :alt="`Foto ${s.name}`" style="width:112px;height:140px;object-fit:cover;border-radius:12px;border:1px solid #E3E7EE">
-            <div v-else style="width:112px;height:140px;border:1px dashed #B9CBE3;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:#5B6678;font-size:12px;padding:8px;box-sizing:border-box">Belum ada foto<br>(3×4, latar polos)</div>
+            <img v-if="s.photo_url" :src="s.photo_url" :alt="`Foto ${s.name}`" style="width:112px;height:140px;object-fit:cover;border-radius:12px;border:1px solid var(--border)">
+            <div v-else style="width:112px;height:140px;border:1px dashed var(--border-strong);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-muted);font-size:12px;padding:8px;box-sizing:border-box">Belum ada foto<br>(3×4, latar polos)</div>
             <input ref="photoInput" type="file" accept="image/png,image/jpeg" class="sr" @change="uploadPhoto">
             <button class="btnx" @click="photoInput.click()">{{ s.photo_url ? 'Ganti foto' : 'Unggah foto' }}</button>
         </div>
@@ -86,16 +86,16 @@ const doPay = (i) => pay.post(`/keuangan/tagihan/${i.id}/bayar`, { preserveScrol
             <div><div class="kl">WhatsApp siswa</div><div>{{ s.phone || '—' }}</div></div>
             <div><div class="kl">Wali</div><div>{{ s.guardian_name || '—' }} · {{ s.guardian_phone || '—' }}</div></div>
             <div><div class="kl">Paspor</div><div>{{ s.passport_no || '—' }} · s.d. {{ date(s.passport_expiry) }}</div></div>
-            <div><div class="kl">Tagihan / dibayar</div><div style="font-weight:700">{{ rp(billed) }} / <span style="color:#17633D">{{ rp(paid) }}</span></div></div>
+            <div><div class="kl">Tagihan / dibayar</div><div style="font-weight:700">{{ rp(billed) }} / <span style="color:var(--success)">{{ rp(paid) }}</span></div></div>
         </div>
     </section>
 
     <section v-if="s.visa" class="card" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:700">Proses visa</h2><Link href="/dokumen?tab=visa" style="font-size:13px">Kelola di Dokumen & Visa</Link></div>
         <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
-            <li v-for="(l, k) in visaSteps" :key="k" :style="`padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;${k < s.visa.current_step ? 'background:#E5F4EC;color:#17633D' : k === s.visa.current_step ? 'background:#FDF0E1;color:#C2410C' : 'background:#EEF1F5;color:#5B6678'}`">{{ k < s.visa.current_step ? '✓ ' : '' }}{{ l }}</li>
+            <li v-for="(l, k) in visaSteps" :key="k" :style="`padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;${k < s.visa.current_step ? 'background:var(--success-soft);color:var(--success)' : k === s.visa.current_step ? 'background:var(--accent-soft);color:var(--accent)' : 'background:var(--surface-200);color:var(--ink-muted)'}`">{{ k < s.visa.current_step ? '✓ ' : '' }}{{ l }}</li>
         </ol>
-        <p v-if="s.visa.application_no" style="margin:0;font-size:13px;color:#3D4757">No. aplikasi: <b>{{ s.visa.application_no }}</b></p>
+        <p v-if="s.visa.application_no" style="margin:0;font-size:13px;color:var(--ink-muted)">No. aplikasi: <b>{{ s.visa.application_no }}</b></p>
     </section>
 
     <Tabs v-model="tab" :tabs="tabs" />
@@ -117,14 +117,14 @@ const doPay = (i) => pay.post(`/keuangan/tagihan/${i.id}/bayar`, { preserveScrol
         <div style="overflow-x:auto"><table class="tbl">
             <thead><tr><th class="th">Dokumen</th><th class="th">Keterangan</th><th class="th">Diperbarui</th><th class="th">Status</th><th class="th"><span class="sr">Aksi</span></th></tr></thead>
             <tbody><template v-for="d in s.documents" :key="d.id">
-                <tr><td class="td" style="font-weight:600">{{ d.type }}</td><td class="td" style="color:#3D4757">{{ d.description || '—' }}<div v-if="d.status === 'revision' && d.note" style="color:#A3261B;font-size:12.5px">Revisi: {{ d.note }}</div></td>
+                <tr><td class="td" style="font-weight:600">{{ d.type }}</td><td class="td" style="color:var(--ink-muted)">{{ d.description || '—' }}<div v-if="d.status === 'revision' && d.note" style="color:var(--danger);font-size:12.5px">Revisi: {{ d.note }}</div></td>
                     <td class="td" style="white-space:nowrap">{{ date(d.uploaded_at) }}</td><td class="td"><Badge :status="d.status" /></td>
                     <td class="td" style="text-align:right;white-space:nowrap">
                         <a v-if="d.file_path" :href="`/dokumen/${d.id}/berkas`" target="_blank" class="btnx">Lihat</a>
                         <button v-if="d.status === 'review'" class="btnx" style="margin-left:6px" @click="openDoc = openDoc === d.id ? null : d.id">Periksa</button>
                         <button v-if="d.status === 'none' || d.status === 'revision'" class="btnx" style="margin-left:6px" @click="remind(d)">Ingatkan</button>
                     </td></tr>
-                <tr v-if="openDoc === d.id"><td class="td" colspan="5" style="background:#F7FAFE"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+                <tr v-if="openDoc === d.id"><td class="td" colspan="5" style="background:var(--surface-200)"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
                     <label class="fl" style="flex:1;min-width:260px">Catatan revisi (wajib jika minta revisi)<input v-model="note.note" class="in" placeholder="Mis. terjemahan harus dari penerjemah tersumpah"><span v-if="note.errors.note" class="err">{{ note.errors.note }}</span></label>
                     <button class="btnp" @click="verify(d)">Terima & verifikasi</button><button class="btns" @click="revise(d)">Minta revisi via WA</button></div></td></tr>
             </template></tbody>
@@ -137,11 +137,11 @@ const doPay = (i) => pay.post(`/keuangan/tagihan/${i.id}/bayar`, { preserveScrol
             <thead><tr><th class="th">Nomor</th><th class="th">Keterangan</th><th class="th">Jenis</th><th class="th">Jatuh tempo</th><th class="th num">Total</th><th class="th num">Sisa</th><th class="th">Status</th><th class="th"><span class="sr">Aksi</span></th></tr></thead>
             <tbody><template v-for="i in s.invoices" :key="i.id">
                 <tr><td class="td" style="font-weight:600;white-space:nowrap">{{ i.number }}</td><td class="td">{{ i.description }}</td>
-                    <td class="td"><span class="badge" :style="i.kind === 'titipan' ? 'background:#FCF3DC;color:#7A5200' : 'background:#E8F0FB;color:#1F4F8A'">{{ i.kind === 'titipan' ? 'Titipan' : 'Layanan' }}</span></td>
+                    <td class="td"><span class="badge" :style="i.kind === 'titipan' ? 'background:var(--warning-soft);color:var(--warning)' : 'background:var(--info-soft);color:var(--info)'">{{ i.kind === 'titipan' ? 'Titipan' : 'Layanan' }}</span></td>
                     <td class="td" style="white-space:nowrap">{{ date(i.due_date) }}</td><td class="td num">{{ rp(i.total) }}</td><td class="td num" style="font-weight:700">{{ rp(i.balance) }}</td><td class="td"><Badge :status="i.status" /></td>
                     <td class="td" style="text-align:right"><button v-if="isFinance && ['unpaid', 'partial'].includes(i.status)" class="btnx" @click="openPay(i)">Terima bayar</button></td></tr>
-                <tr v-for="p in i.payments" :key="'p' + p.id"><td class="td" /><td class="td" colspan="4" style="font-size:13px;color:#3D4757">↳ {{ date(p.date) }} · {{ p.method }} · {{ p.reference || '' }}</td><td class="td num" style="color:#17633D">{{ rp(p.amount) }}</td><td class="td" colspan="2"><Link v-if="isFinance" :href="`/keuangan/kwitansi/${p.id}`" class="btnx">Kwitansi {{ p.number }}</Link></td></tr>
-                <tr v-if="payFor === i.id"><td class="td" colspan="8" style="background:#F7FAFE"><div class="grid-form">
+                <tr v-for="p in i.payments" :key="'p' + p.id"><td class="td" /><td class="td" colspan="4" style="font-size:13px;color:var(--ink-muted)">↳ {{ date(p.date) }} · {{ p.method }} · {{ p.reference || '' }}</td><td class="td num" style="color:var(--success)">{{ rp(p.amount) }}</td><td class="td" colspan="2"><Link v-if="isFinance" :href="`/keuangan/kwitansi/${p.id}`" class="btnx">Kwitansi {{ p.number }}</Link></td></tr>
+                <tr v-if="payFor === i.id"><td class="td" colspan="8" style="background:var(--surface-200)"><div class="grid-form">
                     <label class="fl">Tanggal<input v-model="pay.date" type="date" class="in"></label>
                     <label class="fl">Nominal<input v-model.number="pay.amount" type="number" min="1" :max="i.balance" class="in"><span v-if="pay.errors.amount" class="err">{{ pay.errors.amount }}</span></label>
                     <label class="fl">Metode<select v-model="pay.method" class="in"><option value="transfer">Transfer</option><option value="tunai">Tunai</option></select></label>
@@ -150,7 +150,7 @@ const doPay = (i) => pay.post(`/keuangan/tagihan/${i.id}/bayar`, { preserveScrol
                     <div style="display:flex;align-items:flex-end;gap:8px"><button class="btns" @click="payFor = null">Batal</button><button class="btnp" @click="doPay(i)" :disabled="pay.processing">Simpan</button></div>
                 </div></td></tr>
             </template>
-                <tr v-if="!s.invoices.length"><td class="td" colspan="8" style="color:#5B6678">Belum ada tagihan.</td></tr></tbody>
+                <tr v-if="!s.invoices.length"><td class="td" colspan="8" style="color:var(--ink-muted)">Belum ada tagihan.</td></tr></tbody>
         </table></div>
     </section>
 
@@ -162,24 +162,24 @@ const doPay = (i) => pay.post(`/keuangan/tagihan/${i.id}/bayar`, { preserveScrol
                 <label class="fl">Templat<select v-model="wa.template" class="in" @change="pickTpl"><option v-for="t in templates" :key="t.key" :value="t.key">{{ t.label }}</option></select></label>
             </div>
             <label class="fl">Pesan<textarea v-model="wa.body" rows="8" class="in" required /><span v-if="wa.errors.body" class="err">{{ wa.errors.body }}</span></label>
-            <span style="font-size:12.5px;color:#5B6678">{{ wa.body.length }} karakter · bagian dalam [kurung] perlu diisi manual.</span>
+            <span style="font-size:12.5px;color:var(--ink-muted)">{{ wa.body.length }} karakter · bagian dalam [kurung] perlu diisi manual.</span>
             <div style="display:flex;justify-content:flex-end"><button class="btnp" :disabled="wa.processing || !wa.body">Kirim</button></div>
         </form>
         <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px">
             <h2 style="margin:0;font-size:16px;font-weight:700">Riwayat</h2>
-            <div v-for="m in s.messages" :key="m.id" style="border:1px solid #EEF1F5;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px">
-                <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#5B6678"><span>{{ datetime(m.created_at) }} · ke {{ m.recipient }} ({{ m.to_phone }})</span><Badge :status="m.status" /></div>
+            <div v-for="m in s.messages" :key="m.id" style="border:1px solid var(--surface-200);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+                <div style="display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-muted)"><span>{{ datetime(m.created_at) }} · ke {{ m.recipient }} ({{ m.to_phone }})</span><Badge :status="m.status" /></div>
                 <div style="font-size:13.5px;white-space:pre-line">{{ m.body }}</div>
                 <div v-if="m.error" class="err">{{ m.error }}</div>
             </div>
-            <p v-if="!s.messages.length" style="margin:0;color:#5B6678;font-size:14px">Belum ada pesan.</p>
+            <p v-if="!s.messages.length" style="margin:0;color:var(--ink-muted);font-size:14px">Belum ada pesan.</p>
         </section>
     </section>
 
     <section v-if="tab === 'log'" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:8px">
-        <div v-for="a in s.activities" :key="a.id" style="display:flex;gap:12px;font-size:14px;border-bottom:1px solid #EEF1F5;padding:8px 0">
-            <span style="color:#5B6678;white-space:nowrap;min-width:150px">{{ datetime(a.created_at) }}</span><span style="flex:1">{{ a.description }}</span><span style="color:#5B6678">{{ a.user?.name || 'Sistem' }}</span>
+        <div v-for="a in s.activities" :key="a.id" style="display:flex;gap:12px;font-size:14px;border-bottom:1px solid var(--surface-200);padding:8px 0">
+            <span style="color:var(--ink-muted);white-space:nowrap;min-width:150px">{{ datetime(a.created_at) }}</span><span style="flex:1">{{ a.description }}</span><span style="color:var(--ink-muted)">{{ a.user?.name || 'Sistem' }}</span>
         </div>
-        <p v-if="!s.activities.length" style="margin:0;color:#5B6678">Belum ada aktivitas.</p>
+        <p v-if="!s.activities.length" style="margin:0;color:var(--ink-muted)">Belum ada aktivitas.</p>
     </section>
 </template>

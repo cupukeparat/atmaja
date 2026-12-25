@@ -14,7 +14,7 @@ const budget = computed(() => props.accounts.reduce((a, x) => a + x.budget, 0));
 const pending = computed(() => props.expenses.data.filter((e) => e.status === 'pending'));
 const series = computed(() => [
     { name: 'Biaya tetap', color: '#2C6BB5', values: props.monthly.map((m) => m.tetap) },
-    { name: 'Biaya variabel', color: '#C2410C', values: props.monthly.map((m) => m.variabel) },
+    { name: 'Biaya variabel', color: 'var(--accent)', values: props.monthly.map((m) => m.variabel) },
 ]);
 
 const show = ref(false);
@@ -37,7 +37,7 @@ const saveBudget = () => bf.post('/keuangan/anggaran', { preserveScroll: true, o
         <Kpi label="Biaya tetap" :value="short(accounts.filter((a) => a.category === 'Biaya tetap').reduce((s, a) => s + a.actual, 0))" />
         <Kpi label="Menunggu persetujuan" :value="`${pending.length} pengajuan`" :sub="rp(pending.reduce((s, e) => s + Number(e.amount), 0))" />
     </section>
-    <form v-if="show" class="card" aria-label="Catat biaya baru" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:#B9CBE3" @submit.prevent="save">
+    <form v-if="show" class="card" aria-label="Catat biaya baru" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:var(--border-strong)" @submit.prevent="save">
         <h2 style="margin:0;font-size:16px;font-weight:700">Catat biaya</h2>
         <div class="grid-form">
             <label class="fl">Tanggal<input v-model="form.date" type="date" class="in"></label>
@@ -51,7 +51,7 @@ const saveBudget = () => bf.post('/keuangan/anggaran', { preserveScroll: true, o
         </div>
         <label class="fl">Keterangan *<input v-model="form.description" class="in" required placeholder="Mis. Biaya cetak brosur expo"></label>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-            <span class="badge" :style="needsApproval ? 'background:#FCF3DC;color:#7A5200' : 'background:#E5F4EC;color:#17633D'">{{ needsApproval ? 'Perlu persetujuan direktur' : 'Langsung dijurnal' }}</span>
+            <span class="badge" :style="needsApproval ? 'background:var(--warning-soft);color:var(--warning)' : 'background:var(--success-soft);color:var(--success)'">{{ needsApproval ? 'Perlu persetujuan direktur' : 'Langsung dijurnal' }}</span>
             <div style="display:flex;gap:8px"><button type="button" class="btns" @click="show = false">Batal</button><button class="btnp" :disabled="form.processing">{{ needsApproval ? 'Simpan & ajukan' : 'Simpan' }}</button></div>
         </div>
     </form>
@@ -66,14 +66,14 @@ const saveBudget = () => bf.post('/keuangan/anggaran', { preserveScroll: true, o
     </section>
     <section class="card" style="padding:18px 20px;min-width:0"><h2 style="margin:0 0 10px;font-size:16px;font-weight:700">Realisasi vs anggaran per akun</h2><div style="overflow-x:auto"><table class="tbl">
         <thead><tr><th class="th">Akun</th><th class="th">Kelompok</th><th class="th num">Anggaran</th><th class="th num">Realisasi</th><th class="th num">Sisa</th><th class="th">Pemakaian</th></tr></thead>
-        <tbody><tr v-for="a in accounts" :key="a.id"><td class="td">{{ a.code }} {{ a.name }}</td><td class="td" style="color:#5B6678">{{ a.category }}</td><td class="td num">{{ rp(a.budget) }}</td><td class="td num" style="font-weight:700">{{ rp(a.actual) }}</td>
-            <td class="td num" :style="a.budget && a.actual > a.budget ? 'color:#A3261B;font-weight:700' : ''">{{ a.budget ? rp(a.budget - a.actual) : '—' }}</td>
-            <td class="td" style="min-width:140px"><div style="height:8px;border-radius:4px;background:#EEF1F5;overflow:hidden"><div :style="`height:8px;width:${a.budget ? Math.min(100, (a.actual / a.budget) * 100) : 0}%;background:${a.budget && a.actual > a.budget ? '#A3261B' : a.budget && a.actual / a.budget > 0.85 ? '#E0A100' : '#2C6BB5'}`" /></div></td></tr></tbody>
+        <tbody><tr v-for="a in accounts" :key="a.id"><td class="td">{{ a.code }} {{ a.name }}</td><td class="td" style="color:var(--ink-muted)">{{ a.category }}</td><td class="td num">{{ rp(a.budget) }}</td><td class="td num" style="font-weight:700">{{ rp(a.actual) }}</td>
+            <td class="td num" :style="a.budget && a.actual > a.budget ? 'color:var(--danger);font-weight:700' : ''">{{ a.budget ? rp(a.budget - a.actual) : '—' }}</td>
+            <td class="td" style="min-width:140px"><div style="height:8px;border-radius:4px;background:var(--surface-200);overflow:hidden"><div :style="`height:8px;width:${a.budget ? Math.min(100, (a.actual / a.budget) * 100) : 0}%;background:${a.budget && a.actual > a.budget ? 'var(--danger)' : a.budget && a.actual / a.budget > 0.85 ? 'var(--warning)' : '#2C6BB5'}`" /></div></td></tr></tbody>
     </table></div></section>
     <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0"><h2 style="margin:0;font-size:16px;font-weight:700">Daftar biaya</h2><div style="overflow-x:auto"><table class="tbl">
         <thead><tr><th class="th">Nomor</th><th class="th">Tanggal</th><th class="th">Keterangan</th><th class="th">Akun</th><th class="th">Beban ke</th><th class="th num">Nominal</th><th class="th">Status</th></tr></thead>
         <tbody><tr v-for="e in expenses.data" :key="e.id"><td class="td" style="white-space:nowrap;font-weight:600">{{ e.number }}</td><td class="td" style="white-space:nowrap">{{ date(e.date) }}</td>
-            <td class="td">{{ e.description }}<div v-if="e.vendor" style="font-size:12px;color:#5B6678">{{ e.vendor }}</div><div v-if="e.approval?.reason" class="err">Ditolak: {{ e.approval.reason }}</div></td>
+            <td class="td">{{ e.description }}<div v-if="e.vendor" style="font-size:12px;color:var(--ink-muted)">{{ e.vendor }}</div><div v-if="e.approval?.reason" class="err">Ditolak: {{ e.approval.reason }}</div></td>
             <td class="td">{{ e.account.name }}</td><td class="td">{{ { atmaja: 'Atmaja', titipan: 'Titipan', siswa: 'Siswa' }[e.charge_to] }}{{ e.student ? ` · ${e.student.name}` : '' }}</td>
             <td class="td num" style="font-weight:700">{{ rp(e.amount) }}</td><td class="td"><Badge :status="e.status" /></td></tr></tbody>
     </table></div><Pagination :meta="expenses" /></section>

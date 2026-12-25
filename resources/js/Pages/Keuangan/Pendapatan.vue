@@ -7,7 +7,7 @@ import BarChart from '../../Components/BarChart.vue';
 import { rp, short, date, months, today } from '../../lib/format';
 
 const props = defineProps({ period: String, accounts: Array, transactions: Array, cashAccounts: Array, year: Number });
-const PAL = ['#2C6BB5', '#C2410C', '#7C5CC4', '#16866F', '#8A94A6', '#B23A6F'];
+const PAL = ['#2C6BB5', 'var(--accent)', '#7C5CC4', '#16866F', 'var(--ink-subtle)', '#B23A6F'];
 const actual = computed(() => props.accounts.reduce((a, x) => a + x.actual, 0));
 const target = computed(() => props.accounts.reduce((a, x) => a + x.target, 0));
 const series = computed(() => props.accounts.filter((a) => a.monthly.some((v) => v)).map((a, i) => ({ name: a.name, color: PAL[i % PAL.length], values: a.monthly })));
@@ -26,9 +26,9 @@ const saveTarget = () => tf.post('/keuangan/pendapatan/target', { preserveScroll
     <PageHeader title="Pendapatan" :crumbs="['Beranda', 'Keuangan']" subtitle="Pendapatan Atmaja per lini layanan. Dana titipan siswa tidak termasuk pendapatan.">
         <template #actions><button class="btns" @click="showTarget = !showTarget">Atur target</button><button class="btnp" @click="showOther = !showOther">+ Pendapatan lain-lain</button></template>
     </PageHeader>
-    <div role="group" aria-label="Periode" style="display:inline-flex;gap:2px;padding:3px;background:#EEF1F5;border-radius:10px;align-self:flex-start">
+    <div role="group" aria-label="Periode" style="display:inline-flex;gap:2px;padding:3px;background:var(--surface-200);border-radius:10px;align-self:flex-start">
         <button v-for="p in [['month', 'Bulan ini'], ['q1', 'Q1'], ['q2', 'Q2'], ['q3', 'Q3'], ['q4', 'Q4'], ['ytd', 'Tahun berjalan']]" :key="p[0]" :aria-pressed="period === p[0]" @click="setPeriod(p[0])"
-            :style="`min-height:36px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;${period === p[0] ? 'background:#fff;color:#12355B;box-shadow:0 1px 2px rgba(15,27,45,.12)' : 'background:transparent;color:#4A5568'}`">{{ p[1] }}</button>
+            :style="`min-height:36px;padding:0 14px;border:0;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;${period === p[0] ? 'background:var(--surface-100);color:var(--brand);box-shadow:0 1px 2px rgba(15,27,45,.12)' : 'background:transparent;color:var(--ink-muted)'}`">{{ p[1] }}</button>
     </div>
     <section class="grid-kpi">
         <Kpi dark label="Realisasi periode" :value="short(actual)" />
@@ -59,7 +59,7 @@ const saveTarget = () => tf.post('/keuangan/pendapatan/target', { preserveScroll
         <h2 style="margin:0;font-size:16px;font-weight:700">Target vs realisasi per lini</h2>
         <div v-for="a in accounts" :key="a.id" style="display:grid;grid-template-columns:minmax(180px,260px) 1fr 220px;gap:12px;align-items:center;font-size:14px">
             <span>{{ a.name }}</span>
-            <div style="height:10px;border-radius:5px;background:#EEF1F5;overflow:hidden"><div :style="`height:10px;background:#2C6BB5;width:${a.target ? Math.min(100, (a.actual / a.target) * 100) : 0}%`" /></div>
+            <div style="height:10px;border-radius:5px;background:var(--surface-200);overflow:hidden"><div :style="`height:10px;background:#2C6BB5;width:${a.target ? Math.min(100, (a.actual / a.target) * 100) : 0}%`" /></div>
             <span class="num">{{ rp(a.actual) }} / {{ a.target ? rp(a.target) : '—' }}</span>
         </div>
     </section>

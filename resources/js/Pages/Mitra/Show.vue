@@ -54,15 +54,15 @@ const students = m.type === 'kampus' ? m.students : m.referred_students;
         <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
             <h2 style="margin:0;font-size:16px;font-weight:700">Leads</h2>
             <div style="overflow-x:auto"><table class="tbl"><thead><tr><th class="th">Nama</th><th class="th">Minat</th><th class="th">Masuk</th><th class="th">Status</th></tr></thead>
-                <tbody><tr v-for="l in m.leads" :key="l.id"><td class="td" style="font-weight:600">{{ l.name }}<div style="font-size:12px;color:#5B6678;font-weight:400">{{ l.phone }}</div></td>
+                <tbody><tr v-for="l in m.leads" :key="l.id"><td class="td" style="font-weight:600">{{ l.name }}<div style="font-size:12px;color:var(--ink-muted);font-weight:400">{{ l.phone }}</div></td>
                     <td class="td">{{ l.program?.name || l.interest || '—' }}</td><td class="td" style="white-space:nowrap">{{ date(l.created_at) }}</td><td class="td"><Badge :status="l.status" /></td></tr>
-                    <tr v-if="!m.leads.length"><td class="td" colspan="4" style="color:#5B6678">Belum ada lead.</td></tr></tbody></table></div>
+                    <tr v-if="!m.leads.length"><td class="td" colspan="4" style="color:var(--ink-muted)">Belum ada lead.</td></tr></tbody></table></div>
         </section>
         <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0">
             <h2 style="margin:0;font-size:16px;font-weight:700">{{ m.type === 'kampus' ? 'Siswa' : 'Siswa dirujuk' }}</h2>
             <div style="overflow-x:auto"><table class="tbl"><thead><tr><th class="th">Siswa</th><th class="th">Tahap</th></tr></thead>
-                <tbody><tr v-for="s in students" :key="s.id"><td class="td"><Link :href="`/siswa/${s.id}`" style="font-weight:700;text-decoration:none">{{ s.name }}</Link><div style="font-size:12px;color:#5B6678">{{ s.code }}</div></td><td class="td">{{ stages[s.stage] }}</td></tr>
-                    <tr v-if="!students.length"><td class="td" colspan="2" style="color:#5B6678">Belum ada siswa.</td></tr></tbody></table></div>
+                <tbody><tr v-for="s in students" :key="s.id"><td class="td"><Link :href="`/siswa/${s.id}`" style="font-weight:700;text-decoration:none">{{ s.name }}</Link><div style="font-size:12px;color:var(--ink-muted)">{{ s.code }}</div></td><td class="td">{{ stages[s.stage] }}</td></tr>
+                    <tr v-if="!students.length"><td class="td" colspan="2" style="color:var(--ink-muted)">Belum ada siswa.</td></tr></tbody></table></div>
         </section>
     </div>
 </template>

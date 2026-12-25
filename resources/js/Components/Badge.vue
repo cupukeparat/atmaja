@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { STATUS } from '../lib/format';
 
 const props = defineProps({ status: String, label: String, bg: String, fg: String });
-const s = computed(() => STATUS[props.status] || [props.status, '#EEF1F5', '#3D4757']);
+const s = computed(() => STATUS[props.status] || [props.status, 'var(--surface-200)', 'var(--ink-muted)']);
 </script>
 
 <template>

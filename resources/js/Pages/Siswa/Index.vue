@@ -10,9 +10,9 @@ const props = defineProps({ students: Object, filters: Object, stages: Object, c
 const go = (patch) => router.get('/siswa', { ...props.filters, ...patch }, { preserveState: true, preserveScroll: true, replace: true });
 const payStatus = (s) => {
     const billed = Number(s.billed || 0), paid = Number(s.paid_sum || 0);
-    if (!billed) return ['Belum ditagih', '#EEF1F5', '#3D4757'];
-    if (paid >= billed) return ['Lunas', '#E5F4EC', '#17633D'];
-    return paid > 0 ? ['Cicilan', '#FCF3DC', '#7A5200'] : ['Menunggu', '#FDECEA', '#A3261B'];
+    if (!billed) return ['Belum ditagih', 'var(--surface-200)', 'var(--ink-muted)'];
+    if (paid >= billed) return ['Lunas', 'var(--success-soft)', 'var(--success)'];
+    return paid > 0 ? ['Cicilan', 'var(--warning-soft)', 'var(--warning)'] : ['Menunggu', 'var(--danger-soft)', 'var(--danger)'];
 };
 </script>
 
@@ -42,18 +42,18 @@ const payStatus = (s) => {
                 <tr v-for="s in students.data" :key="s.id">
                     <td class="td"><div style="display:flex;gap:10px;align-items:center">
                         <img v-if="s.photo_url" :src="s.photo_url" alt="" style="width:34px;height:34px;border-radius:17px;object-fit:cover">
-                        <span v-else aria-hidden="true" style="width:34px;height:34px;border-radius:17px;background:#E8F0FB;color:#1F4F8A;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">{{ s.name.split(' ').slice(0, 2).map((w) => w[0]).join('') }}</span>
-                        <div><Link :href="`/siswa/${s.id}`" style="font-weight:700;text-decoration:none">{{ s.name }}</Link><div style="font-size:12px;color:#5B6678">{{ s.code }} · {{ s.city }}</div></div></div></td>
+                        <span v-else aria-hidden="true" style="width:34px;height:34px;border-radius:17px;background:var(--info-soft);color:var(--info);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px">{{ s.name.split(' ').slice(0, 2).map((w) => w[0]).join('') }}</span>
+                        <div><Link :href="`/siswa/${s.id}`" style="font-weight:700;text-decoration:none">{{ s.name }}</Link><div style="font-size:12px;color:var(--ink-muted)">{{ s.code }} · {{ s.city }}</div></div></div></td>
                     <td class="td"><DirBadge :dir="s.direction" /></td>
-                    <td class="td"><div>{{ s.program?.name || '—' }}</div><div style="font-size:12.5px;color:#5B6678">{{ s.destination }}</div></td>
+                    <td class="td"><div>{{ s.program?.name || '—' }}</div><div style="font-size:12.5px;color:var(--ink-muted)">{{ s.destination }}</div></td>
                     <td class="td" style="white-space:nowrap">{{ s.intake || '—' }}</td>
                     <td class="td">{{ s.stage_label }}</td>
                     <td class="td" style="min-width:110px"><div style="font-size:12.5px;margin-bottom:4px">{{ s.docs_ok_count }}/{{ s.documents_count }}</div>
-                        <div style="height:6px;border-radius:3px;background:#EEF1F5"><div :style="`height:6px;border-radius:3px;background:${s.docs_ok_count === s.documents_count && s.documents_count ? '#1E7A4C' : '#2C6BB5'};width:${s.documents_count ? (s.docs_ok_count / s.documents_count) * 100 : 0}%`" /></div></td>
+                        <div style="height:6px;border-radius:3px;background:var(--surface-200)"><div :style="`height:6px;border-radius:3px;background:${s.docs_ok_count === s.documents_count && s.documents_count ? 'var(--success)' : '#2C6BB5'};width:${s.documents_count ? (s.docs_ok_count / s.documents_count) * 100 : 0}%`" /></div></td>
                     <td class="td"><span class="badge" :style="`background:${payStatus(s)[1]};color:${payStatus(s)[2]}`">{{ payStatus(s)[0] }}</span></td>
                     <td class="td" style="white-space:nowrap">{{ s.counselor?.name || '—' }}</td>
                 </tr>
-                <tr v-if="!students.data.length"><td class="td" colspan="8" style="text-align:center;color:#5B6678;padding:28px">Tidak ada siswa yang cocok dengan filter.</td></tr>
+                <tr v-if="!students.data.length"><td class="td" colspan="8" style="text-align:center;color:var(--ink-muted);padding:28px">Tidak ada siswa yang cocok dengan filter.</td></tr>
             </tbody>
         </table></div>
         <Pagination :meta="students" />
