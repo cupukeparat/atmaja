@@ -49,7 +49,7 @@ const payStatus = (s) => {
                     <td class="td" style="white-space:nowrap">{{ s.intake || '—' }}</td>
                     <td class="td">{{ s.stage_label }}</td>
                     <td class="td" style="min-width:110px"><div style="font-size:12.5px;margin-bottom:4px">{{ s.docs_ok_count }}/{{ s.documents_count }}</div>
-                        <div style="height:6px;border-radius:3px;background:var(--surface-200)"><div :style="`height:6px;border-radius:3px;background:${s.docs_ok_count === s.documents_count && s.documents_count ? 'var(--success)' : '#2C6BB5'};width:${s.documents_count ? (s.docs_ok_count / s.documents_count) * 100 : 0}%`" /></div></td>
+                        <div style="height:6px;border-radius:3px;background:var(--surface-200)"><div :style="`height:6px;border-radius:3px;background:${s.docs_ok_count === s.documents_count && s.documents_count ? 'var(--success)' : 'var(--chart-3)'};width:${s.documents_count ? (s.docs_ok_count / s.documents_count) * 100 : 0}%`" /></div></td>
                     <td class="td"><span class="badge" :style="`background:${payStatus(s)[1]};color:${payStatus(s)[2]}`">{{ payStatus(s)[0] }}</span></td>
                     <td class="td" style="white-space:nowrap">{{ s.counselor?.name || '—' }}</td>
                 </tr>

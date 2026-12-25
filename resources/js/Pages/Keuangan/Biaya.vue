@@ -13,8 +13,8 @@ const actual = computed(() => props.accounts.reduce((a, x) => a + x.actual, 0));
 const budget = computed(() => props.accounts.reduce((a, x) => a + x.budget, 0));
 const pending = computed(() => props.expenses.data.filter((e) => e.status === 'pending'));
 const series = computed(() => [
-    { name: 'Biaya tetap', color: '#2C6BB5', values: props.monthly.map((m) => m.tetap) },
-    { name: 'Biaya variabel', color: 'var(--accent)', values: props.monthly.map((m) => m.variabel) },
+    { name: 'Biaya tetap', color: 'var(--chart-3)', values: props.monthly.map((m) => m.tetap) },
+    { name: 'Biaya variabel', color: 'var(--chart-1)', values: props.monthly.map((m) => m.variabel) },
 ]);
 
 const show = ref(false);
@@ -68,7 +68,7 @@ const saveBudget = () => bf.post('/keuangan/anggaran', { preserveScroll: true, o
         <thead><tr><th class="th">Akun</th><th class="th">Kelompok</th><th class="th num">Anggaran</th><th class="th num">Realisasi</th><th class="th num">Sisa</th><th class="th">Pemakaian</th></tr></thead>
         <tbody><tr v-for="a in accounts" :key="a.id"><td class="td">{{ a.code }} {{ a.name }}</td><td class="td" style="color:var(--ink-muted)">{{ a.category }}</td><td class="td num">{{ rp(a.budget) }}</td><td class="td num" style="font-weight:700">{{ rp(a.actual) }}</td>
             <td class="td num" :style="a.budget && a.actual > a.budget ? 'color:var(--danger);font-weight:700' : ''">{{ a.budget ? rp(a.budget - a.actual) : '—' }}</td>
-            <td class="td" style="min-width:140px"><div style="height:8px;border-radius:4px;background:var(--surface-200);overflow:hidden"><div :style="`height:8px;width:${a.budget ? Math.min(100, (a.actual / a.budget) * 100) : 0}%;background:${a.budget && a.actual > a.budget ? 'var(--danger)' : a.budget && a.actual / a.budget > 0.85 ? 'var(--warning)' : '#2C6BB5'}`" /></div></td></tr></tbody>
+            <td class="td" style="min-width:140px"><div style="height:8px;border-radius:4px;background:var(--surface-200);overflow:hidden"><div :style="`height:8px;width:${a.budget ? Math.min(100, (a.actual / a.budget) * 100) : 0}%;background:${a.budget && a.actual > a.budget ? 'var(--danger)' : a.budget && a.actual / a.budget > 0.85 ? 'var(--warning)' : 'var(--chart-3)'}`" /></div></td></tr></tbody>
     </table></div></section>
     <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0"><h2 style="margin:0;font-size:16px;font-weight:700">Daftar biaya</h2><div style="overflow-x:auto"><table class="tbl">
         <thead><tr><th class="th">Nomor</th><th class="th">Tanggal</th><th class="th">Keterangan</th><th class="th">Akun</th><th class="th">Beban ke</th><th class="th num">Nominal</th><th class="th">Status</th></tr></thead>

@@ -11,11 +11,10 @@ const maxStage = Math.max(1, ...props.stages.map((s) => s.out + s.in));
 
 <template>
     <PageHeader title="Dashboard" subtitle="Ringkasan siswa outbound & inbound, dokumen, visa, dan piutang.">
-        <template #actions><Link href="/siswa/baru" class="btnp">+ Pendaftaran baru</Link></template>
     </PageHeader>
 
     <section class="grid-kpi" aria-label="Ringkasan">
-        <Kpi dark label="Siswa aktif" :value="kpi.students" :sub="`${kpi.outbound} outbound · ${kpi.inbound} inbound`" href="/siswa" />
+        <Kpi gold label="Siswa aktif" :value="kpi.students" :sub="`${kpi.outbound} outbound · ${kpi.inbound} inbound`" href="/siswa" />
         <Kpi label="Leads berjalan" :value="kpi.leads" sub="dari mitra & form rujukan" href="/program?tab=leads" />
         <Kpi label="Dokumen menunggu review" :value="kpi.docsReview" :sub="`${kpi.visa} siswa sedang proses visa`" href="/dokumen" />
         <Kpi label="Piutang terbuka" :value="short(kpi.receivable)" :sub="`lewat tempo ${short(kpi.overdue)}`" :color="kpi.overdue > 0 ? 'var(--danger)' : ''" />
@@ -27,12 +26,12 @@ const maxStage = Math.max(1, ...props.stages.map((s) => s.out + s.in));
             <div v-for="s in stages" :key="s.key" style="display:grid;grid-template-columns:130px 1fr 60px;gap:10px;align-items:center;font-size:13.5px">
                 <Link :href="`/siswa?stage=${s.key}`" style="text-decoration:none;color:var(--ink)">{{ s.label }}</Link>
                 <div style="display:flex;height:12px;border-radius:6px;background:var(--surface-200);overflow:hidden">
-                    <div :style="`width:${(s.out / maxStage) * 100}%;background:#2C6BB5`" :title="`Outbound ${s.out}`" />
-                    <div :style="`width:${(s.in / maxStage) * 100}%;background:var(--accent);margin-left:${s.out && s.in ? 2 : 0}px`" :title="`Inbound ${s.in}`" />
+                    <div :style="`width:${(s.out / maxStage) * 100}%;background:var(--chart-3)`" :title="`Outbound ${s.out}`" />
+                    <div :style="`width:${(s.in / maxStage) * 100}%;background:var(--chart-1);margin-left:${s.out && s.in ? 2 : 0}px`" :title="`Inbound ${s.in}`" />
                 </div>
                 <span class="num" style="font-weight:700">{{ s.out + s.in }}</span>
             </div>
-            <div style="display:flex;gap:14px;font-size:12.5px;color:var(--ink-muted)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2C6BB5" /> Outbound</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--accent)" /> Inbound</span></div>
+            <div style="display:flex;gap:14px;font-size:12.5px;color:var(--ink-muted)"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--chart-3)" /> Outbound</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--chart-1)" /> Inbound</span></div>
         </section>
 
         <section class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:10px">

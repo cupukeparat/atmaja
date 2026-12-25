@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import {
     LayoutDashboard, ClipboardCheck, Users, UserPlus, FileText, GraduationCap, Receipt, CreditCard, Send, House,
-    TrendingUp, TrendingDown, Percent, Landmark, BookOpen, ChartColumn, PiggyBank, Settings, LogOut, Moon, Sun, Menu, Search, Plus,
+    TrendingUp, TrendingDown, Percent, Landmark, BookOpen, ChartColumn, PiggyBank, Settings, LogOut, Menu, Search, Plus,
 } from '@lucide/vue';
 
 const page = usePage();
@@ -51,12 +51,17 @@ const isActive = (it) => {
 };
 const initials = (n) => (n || '?').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
-// tema terang/gelap (disimpan per browser)
-const theme = ref(document.documentElement.dataset.theme || 'light');
-const toggleTheme = () => {
-    theme.value = theme.value === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme.value;
-    try { localStorage.setItem('atmaja.theme', theme.value); } catch {}
+// tema: sage (bawaan), navy, dark — disimpan per browser
+const THEMES = [
+    { key: 'sage', label: 'Hijau & emas', color: 'linear-gradient(135deg,#405b57 50%,#b07d12 50%)' },
+    { key: 'navy', label: 'Navy & oranye', color: 'linear-gradient(135deg,#12355b 50%,#c2410c 50%)' },
+    { key: 'dark', label: 'Gelap', color: 'linear-gradient(135deg,#0f1514 50%,#d9a63a 50%)' },
+];
+const theme = ref(document.documentElement.dataset.theme || 'sage');
+const setTheme = (t) => {
+    theme.value = t;
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('atmaja.theme', t); } catch {}
 };
 
 // pencarian cepat siswa
@@ -82,23 +87,27 @@ const logout = () => router.post('/logout');
 <template>
     <div class="shell">
         <aside class="sidebar" :class="{ open: navOpen }" aria-label="Menu utama">
-            <div class="brand-tile">
-                <img src="/images/atmaja-logo-white.png" alt="Atmaja Global Edu">
-                <span>SISTEM MANAJEMEN</span>
+            <div class="profile">
+                <img class="logo" src="/images/atmaja-logo-white.png" alt="Atmaja Global Edu">
+                <div class="ring" aria-hidden="true"><span>{{ initials(auth.name) }}</span></div>
+                <b>{{ auth.name }}</b>
+                <small>{{ auth.roleLabel }}</small>
             </div>
             <nav class="nav" aria-label="Navigasi utama">
                 <template v-for="g in menu" :key="g.sec">
                     <div class="nav-sec">{{ g.sec }}</div>
                     <Link v-for="it in g.items" :key="it.href" :href="it.href" :class="{ on: isActive(it) }" :aria-current="isActive(it) ? 'page' : undefined">
-                        <component :is="it.icon" :size="18" :stroke-width="1.75" aria-hidden="true" />{{ it.label }}
+                        <component :is="it.icon" :size="20" :stroke-width="1.6" aria-hidden="true" />{{ it.label }}
                         <span v-if="it.count" class="count">{{ it.count }}</span>
                     </Link>
                 </template>
             </nav>
             <div class="sidebar-foot">
-                <div class="avatar" aria-hidden="true">{{ initials(auth.name) }}</div>
-                <div class="who"><b>{{ auth.name }}</b><span>{{ auth.roleLabel }}</span></div>
-                <button class="icon-btn" title="Keluar" aria-label="Keluar" @click="logout"><LogOut :size="18" /></button>
+                <div class="themes" role="group" aria-label="Pilih tema">
+                    <span style="margin-right:auto">Tema</span>
+                    <button v-for="t in THEMES" :key="t.key" class="swatch" :style="{ background: t.color }" :aria-pressed="theme === t.key" :title="t.label" :aria-label="`Tema ${t.label}`" @click="setTheme(t.key)" />
+                </div>
+                <button class="logout" @click="logout"><LogOut :size="18" />Keluar</button>
             </div>
         </aside>
         <div v-if="navOpen" class="no-print" style="position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:25" @click="navOpen = false" />
@@ -107,15 +116,12 @@ const logout = () => router.post('/logout');
             <header class="topbar">
                 <button class="icon-btn menu-btn" :aria-expanded="navOpen" aria-label="Buka menu" @click="navOpen = !navOpen"><Menu :size="20" /></button>
                 <form class="search" role="search" @submit.prevent="search">
-                    <Search :size="16" aria-hidden="true" />
+                    <Search :size="18" aria-hidden="true" />
                     <input v-model="q" type="search" placeholder="Cari siswa (nama / nomor)…" aria-label="Cari siswa">
                 </form>
                 <div class="spacer" />
-                <span class="hide-md" style="font-size:13px;color:var(--ink-muted)">{{ today }}</span>
-                <Link href="/siswa/baru" class="btnp hide-sm" style="height:34px"><Plus :size="16" />Pendaftaran</Link>
-                <button class="icon-btn" :aria-label="theme === 'light' ? 'Tema gelap' : 'Tema terang'" :title="theme === 'light' ? 'Tema gelap' : 'Tema terang'" @click="toggleTheme">
-                    <Moon v-if="theme === 'light'" :size="18" /><Sun v-else :size="18" />
-                </button>
+                <span class="date hide-md">{{ today }}</span>
+                <Link href="/siswa/baru" class="btnp hide-sm" style="height:44px"><Plus :size="16" />Pendaftaran</Link>
             </header>
             <main class="content page">
                 <slot />

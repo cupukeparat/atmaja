@@ -10,7 +10,7 @@ const submit = () => form.post('/login', { onFinish: () => form.reset('password'
 <template>
     <Head title="Masuk" />
     <div style="min-height:100vh;display:flex;flex-wrap:wrap;background:#F4F6F9">
-        <section style="flex:1 1 420px;background:#0F2A47;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;box-sizing:border-box">
+        <section style="flex:1 1 420px;background:var(--sidebar);color:#fff;padding:48px;border-radius:0 32px 32px 0;display:flex;flex-direction:column;justify-content:space-between;gap:32px;box-sizing:border-box">
             <img src="/images/atmaja-logo-white.png" alt="Atmaja Global Edu" style="width:200px;height:auto">
             <div style="display:flex;flex-direction:column;gap:12px;max-width:440px">
                 <h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff">Sistem Manajemen Outbound &amp; Inbound</h1>

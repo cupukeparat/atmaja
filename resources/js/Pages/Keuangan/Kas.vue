@@ -26,11 +26,11 @@ const LABEL = { in: 'Kas masuk', out: 'Kas keluar', transfer: 'Transfer / konver
         <template #actions><button v-for="(l, k) in LABEL" :key="k" :class="k === 'transfer' ? 'btnp' : 'btns'" @click="open(k)">{{ l }}</button></template>
     </PageHeader>
     <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-        <button v-for="a in accounts" :key="a.id" class="kpi" :aria-pressed="selected === a.id" @click="pick(a.id)" :style="`text-align:left;cursor:pointer;font:inherit;${selected === a.id ? 'border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset' : ''}`">
+        <button v-for="a in accounts" :key="a.id" class="kpi" :aria-pressed="selected === a.id" @click="pick(a.id)" :style="`text-align:left;cursor:pointer;font:inherit;${selected === a.id ? 'box-shadow:0 0 0 2px var(--accent) inset' : ''}`">
             <span class="kl">{{ a.name }}</span><span class="kv" style="font-size:20px">{{ rp(a.balance) }}</span>
             <span class="ks">{{ a.fx !== null ? fx(a.fx, a.currency) + ' · ' : '' }}{{ a.code }}{{ a.no ? ' · ' + a.no : '' }}</span>
         </button>
-        <div class="kpi" style="background:var(--brand);border-color:var(--brand);color:var(--on-brand)"><span class="kl" style="color:var(--on-brand);opacity:.8">Total setara Rupiah</span><span class="kv" style="font-size:20px;color:var(--on-brand)">{{ rp(total) }}</span><span class="ks" style="color:var(--on-brand);opacity:.8">termasuk rekening penampung titipan</span></div>
+        <div class="kpi is-dark"><span class="kl">Total setara Rupiah</span><span class="kv" style="font-size:20px">{{ rp(total) }}</span><span class="ks">termasuk rekening penampung titipan</span></div>
     </section>
     <form v-if="kind" class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:14px;border-color:var(--border-strong)" @submit.prevent="save">
         <h2 style="margin:0;font-size:16px;font-weight:700">{{ LABEL[kind] }}</h2>

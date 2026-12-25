@@ -7,7 +7,7 @@ import BarChart from '../../Components/BarChart.vue';
 import { rp, short, date, months, today } from '../../lib/format';
 
 const props = defineProps({ period: String, accounts: Array, transactions: Array, cashAccounts: Array, year: Number });
-const PAL = ['#2C6BB5', 'var(--accent)', '#7C5CC4', '#16866F', 'var(--ink-subtle)', '#B23A6F'];
+const PAL = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--ink-subtle)', 'var(--border-strong)'];
 const actual = computed(() => props.accounts.reduce((a, x) => a + x.actual, 0));
 const target = computed(() => props.accounts.reduce((a, x) => a + x.target, 0));
 const series = computed(() => props.accounts.filter((a) => a.monthly.some((v) => v)).map((a, i) => ({ name: a.name, color: PAL[i % PAL.length], values: a.monthly })));
@@ -59,7 +59,7 @@ const saveTarget = () => tf.post('/keuangan/pendapatan/target', { preserveScroll
         <h2 style="margin:0;font-size:16px;font-weight:700">Target vs realisasi per lini</h2>
         <div v-for="a in accounts" :key="a.id" style="display:grid;grid-template-columns:minmax(180px,260px) 1fr 220px;gap:12px;align-items:center;font-size:14px">
             <span>{{ a.name }}</span>
-            <div style="height:10px;border-radius:5px;background:var(--surface-200);overflow:hidden"><div :style="`height:10px;background:#2C6BB5;width:${a.target ? Math.min(100, (a.actual / a.target) * 100) : 0}%`" /></div>
+            <div style="height:10px;border-radius:5px;background:var(--surface-200);overflow:hidden"><div :style="`height:10px;background:var(--chart-3);width:${a.target ? Math.min(100, (a.actual / a.target) * 100) : 0}%`" /></div>
             <span class="num">{{ rp(a.actual) }} / {{ a.target ? rp(a.target) : '—' }}</span>
         </div>
     </section>

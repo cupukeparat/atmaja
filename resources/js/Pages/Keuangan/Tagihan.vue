@@ -44,7 +44,7 @@ const voidInv = (i) => { if (confirm(`Batalkan tagihan ${i.number}? Jurnalnya ak
         <Kpi label="Diterima bulan ini" :value="rp(kpi.paidMonth)" />
         <div class="kpi"><span class="kl">Umur piutang</span>
             <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--surface-200)">
-                <div v-for="(c, k) in { current: '#2C6BB5', d30: 'var(--warning)', d60: 'var(--accent)', d90: 'var(--danger)' }" :key="k" :style="`width:${(aging[k] / agingTotal) * 100}%;background:${c}`" :title="k" />
+                <div v-for="(c, k) in { current: 'var(--chart-3)', d30: 'var(--warning)', d60: 'var(--accent)', d90: 'var(--danger)' }" :key="k" :style="`width:${(aging[k] / agingTotal) * 100}%;background:${c}`" :title="k" />
             </div>
             <span class="ks">Belum jatuh tempo {{ rp(aging.current) }} · 1–30 hr {{ rp(aging.d30) }} · 31–60 hr {{ rp(aging.d60) }} · &gt;60 hr {{ rp(aging.d90) }}</span>
         </div>

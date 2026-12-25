@@ -58,7 +58,7 @@ const ticks = computed(() => [0, 0.25, 0.5, 0.75, 1].map((f) => max.value * f / 
                     <line :x1="P.l" :x2="W - P.r" :y1="y(t)" :y2="y(t)" stroke="var(--surface-200)" />
                     <text :x="P.l - 6" :y="y(t) + 4" text-anchor="end" font-size="10.5" fill="var(--ink-muted)">{{ short(t).replace('Rp ', '') }}</text>
                 </g>
-                <rect v-for="(b, n) in bars" :key="n" :x="b.x" :y="b.y" :width="b.w" :height="b.h" :fill="b.color" rx="3"
+                <rect v-for="(b, n) in bars" :key="n" :x="b.x" :y="b.y" :width="b.w" :height="b.h" :style="{ fill: b.color }" rx="4"
                     @mouseenter="hover = b" @mouseleave="hover = null" :opacity="hover && hover.i !== b.i ? 0.55 : 1" />
                 <line v-if="line" :x1="P.l" :x2="W - P.r" :y1="y(line)" :y2="y(line)" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5" />
                 <text v-for="(l, i) in labels" :key="l" :x="P.l + i * slot + slot / 2" :y="height - 8" text-anchor="middle" font-size="11" fill="var(--ink-muted)">{{ l }}</text>

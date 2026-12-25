@@ -12,8 +12,8 @@ const hour = new Date().getHours();
 const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
 const total = computed(() => props.accounts.reduce((a, x) => a + x.balance, 0));
 const series = computed(() => [
-    { name: 'Pendapatan', color: '#2C6BB5', values: props.months.map((m) => m.revenue) },
-    { name: 'Biaya', color: '#B23A6F', values: props.months.map((m) => m.expense) },
+    { name: 'Pendapatan', color: 'var(--chart-3)', values: props.months.map((m) => m.revenue) },
+    { name: 'Biaya', color: 'var(--chart-1)', values: props.months.map((m) => m.expense) },
 ]);
 </script>
 

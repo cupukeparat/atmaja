@@ -12,7 +12,7 @@ watch(q, (v) => {
 </script>
 
 <template>
-    <label style="display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--border-strong);border-radius:10px;color:var(--ink-muted);min-width:240px;background:var(--surface-100)">
+    <label style="display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:999px;color:var(--ink-subtle);min-width:240px;background:var(--fill)">
         <span class="sr">{{ placeholder }}</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input v-model="q" type="search" :placeholder="placeholder" style="border:0;outline:none;font:inherit;font-size:14px;flex:1;min-width:0;background:transparent">
